@@ -352,6 +352,16 @@ main { position: relative; z-index: 1; }
 .card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .card__tags li { padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--line-2); font: 400 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2); }
 .card__btn { align-self: flex-start; margin-top: var(--s-2); height: 40px; padding: 0 var(--s-4); font-size: 14px; }
+/* Depth, like the website card on the choice screen: as the front card tilts toward the cursor (--rx/--ry, set by
+   main.js), its layers shift by different amounts. The button floats highest, so it moves the most and its shadow
+   swings the other way; the title sits a little above the card; the picture sits slightly below it. */
+.card__btn, .card__badge {
+  translate: calc(var(--ry) * 3px) calc(var(--rx) * -3px); scale: calc(1 + var(--hover) * .08);
+  box-shadow: calc(var(--ry) * -1.6px) calc(16px + var(--rx) * 1.6px) calc(20px + var(--hover) * 18px) -8px rgba(0, 0, 0, calc(.5 + var(--hover) * .4)), inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+.card__btn.btn--solid { background: var(--fg); color: var(--ink); border-color: var(--fg); }
+.card__t, .card__top { translate: calc(var(--ry) * 1.1px) calc(var(--rx) * -1.1px); }
+.card__visual > * { translate: calc(var(--ry) * -.9px) calc(var(--rx) * .9px); }
 .card__badge { align-self: flex-start; margin-top: var(--s-2); display: inline-flex; align-items: center; gap: var(--s-2); height: 40px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px dashed var(--line-2); font: 500 14px/1 var(--sans); color: var(--fg-2); }
 .card__badge i { width: 7px; height: 7px; border-radius: 50%; background: #3dff8a; box-shadow: 0 0 8px #3dff8a; }
 
