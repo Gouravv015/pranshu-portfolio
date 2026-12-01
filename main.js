@@ -554,6 +554,15 @@ if (fine && !reduce) {
 
 /* ================= Toolbox physics (matter.js, loaded on approach) ================= */
 const box = document.querySelector('.play__box');
+// Legend: pointing at (or tapping) a group lights up just those pills in the pile.
+const bin = document.querySelector('.play__bin');
+document.querySelectorAll('.key').forEach((k) => {
+  const cat = [...k.classList].find((c) => c.startsWith('key--')).slice(5);
+  const on = () => { bin.dataset.focus = cat; k.classList.add('is-on'); };
+  const off = () => { delete bin.dataset.focus; k.classList.remove('is-on'); };
+  k.addEventListener('pointerenter', on); k.addEventListener('pointerleave', off);
+  k.addEventListener('click', () => (bin.dataset.focus === cat ? off() : on()));
+});
 box.dataset.cursor = 'Drag';
 if (!reduce) {
   ScrollTrigger.create({
@@ -598,6 +607,13 @@ function startPhysics() {
     // Touch: tap a pill to flick it; dragging stays page scroll.
     items.forEach((li, i) => li.addEventListener('pointerdown', () => Body.setVelocity(bodies[i], { x: (Math.random() - 0.5) * 14, y: -18 })));
   }
+  // "Shake it": throw every pill back up into the air
+  const shake = document.querySelector('.play__shake');
+  shake.hidden = false;
+  shake.addEventListener('click', () => bodies.forEach((b) => {
+    Body.setVelocity(b, { x: (Math.random() - 0.5) * 22, y: -14 - Math.random() * 16 });
+    Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.4);
+  }));
   let lastHit = 0;
   window.Matter.Events.on(engine, 'collisionStart', (ev) => {
     const now = performance.now();

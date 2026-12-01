@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=117">
+<link rel="stylesheet" href="styles.css?v=118">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="main.js?v=119"></script>
+<script type="module" src="main.js?v=120"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -181,14 +181,18 @@
 
   <!-- ============ TOOLBOX: skills you can throw around ============ -->
   <section class="play" id="toolbox" data-scene="4" aria-labelledby="play-title">
-    <header class="sec-head">
+    <header class="sec-head play__head">
       <h2 id="play-title" class="h2" data-split>Go on, throw <em>them</em> around.</h2>
+      <div class="play__aside">
+        <ul class="play__keys" aria-label="Skill groups"><li class="key key--lang"><i aria-hidden="true"></i>Languages<b>6</b></li><li class="key key--fw"><i aria-hidden="true"></i>Frameworks<b>4</b></li><li class="key key--data"><i aria-hidden="true"></i>Data<b>5</b></li><li class="key key--ml"><i aria-hidden="true"></i>AI / ML<b>8</b></li><li class="key key--soft"><i aria-hidden="true"></i>Practice<b>4</b></li></ul>
+        <button type="button" class="btn play__shake" hidden>Shake it <span aria-hidden="true">↯</span></button>
+      </div>
     </header>
-    <ul class="play__box" aria-label="Skills">
-      <li>Python</li><li>Java</li><li>C++</li><li>JavaScript</li><li class="hot">MCP</li><li>FastAPI</li><li>Django</li><li>Flask</li>
-      <li class="hot">RAG</li><li>FAISS</li><li>PyTorch</li><li>scikit-learn</li><li>Pandas</li><li>NumPy</li><li>PostgreSQL</li>
-      <li>MongoDB</li><li>MySQL</li><li class="hot">QLoRA</li><li>OAuth 2.0</li><li>Jupyter</li><li>C</li><li>Leadership</li>
-    </ul>
+    <div class="play__bin">
+      <span class="play__corner play__corner--tl label" aria-hidden="true">Drag · throw · flick</span>
+      <span class="play__corner play__corner--tr label" aria-hidden="true">27 parts</span>
+      <ul class="play__box" aria-label="Skills"><li class="pill pill--lang">Python</li><li class="pill pill--fw">FastAPI</li><li class="pill pill--data">PostgreSQL</li><li class="pill pill--ml">MCP</li><li class="pill pill--soft">OAuth 2.0</li><li class="pill pill--lang">Java</li><li class="pill pill--fw">Django</li><li class="pill pill--data">MySQL</li><li class="pill pill--ml">RAG</li><li class="pill pill--soft">Jupyter</li><li class="pill pill--lang">C++</li><li class="pill pill--fw">Flask</li><li class="pill pill--data">MongoDB</li><li class="pill pill--ml">QLoRA</li><li class="pill pill--soft">Leadership</li><li class="pill pill--lang">C</li><li class="pill pill--fw">Gradio</li><li class="pill pill--data">SQLite</li><li class="pill pill--ml">PyTorch</li><li class="pill pill--soft">Mentoring</li><li class="pill pill--lang">JavaScript</li><li class="pill pill--data">FAISS</li><li class="pill pill--ml">scikit-learn</li><li class="pill pill--lang">HTML &amp; CSS</li><li class="pill pill--ml">Pandas</li><li class="pill pill--ml">NumPy</li><li class="pill pill--ml">Matplotlib</li></ul>
+    </div>
   </section>
 
   <!-- ============ CONTACT ============ -->

@@ -409,19 +409,50 @@ main { position: relative; z-index: 1; }
 
 /* ---------- Toolbox ---------- */
 .play { position: relative; padding: var(--sec-y) var(--gut) var(--s-8); }
-.play .sec-head { margin-bottom: var(--s-6); }
-/* the bin the pills land in: a surface with a floor, so the pile reads as contained, not spilling into Contact */
-.play__box { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-.play__box.is-live { border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-.play__box li {
-  padding: .55em 1.05em; border-radius: var(--r-pill); background: var(--fg); color: var(--ink); user-select: none;
-  font: 400 clamp(18px, 2vw, 32px)/1 var(--display); text-transform: uppercase; white-space: nowrap;
-}
-.play__box li:nth-child(4n + 2) { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
-.play__box li.hot { background: var(--blue); color: #fff; box-shadow: none; }
-.play__box.is-live { position: relative; height: 70vh; min-height: 440px; touch-action: pan-y; }
+.play__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-5) var(--s-7); margin-bottom: var(--s-6); }
+.play__aside { display: grid; justify-items: end; gap: var(--s-4); }
+/* legend: one swatch per skill group, with a count; pointing at one lights up that group in the pile */
+.play__keys { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-2); max-width: 520px; }
+.key { display: inline-flex; align-items: center; gap: var(--s-2); height: 34px; padding: 0 var(--s-3) 0 10px; border-radius: var(--r-pill); border: 1px solid var(--line); font: 500 13px/1 var(--sans); color: var(--fg-2); cursor: default; transition: border-color .3s, color .3s, background .3s; }
+.key b { font: 400 11px/1 var(--mono); color: var(--fg-3); }
+.key i { width: 14px; height: 14px; border-radius: 50%; }
+.key:hover, .key.is-on { border-color: var(--line-2); color: var(--fg); background: rgba(242, 239, 233, .04); }
+.key--lang i { background: var(--fg); }
+.key--fw i { box-shadow: inset 0 0 0 1.5px var(--fg); }
+.key--data i { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.key--ml i { background: var(--blue); }
+.key--soft i { background: rgba(242, 239, 233, .22); }
+
+/* the bin: a dotted tray with a glowing floor; the pills land in it */
+.play__bin { position: relative; border-radius: var(--r-lg); overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(120% 60% at 50% 115%, rgba(82, 39, 255, .38), transparent 60%),
+    radial-gradient(circle at 1px 1px, rgba(242, 239, 233, .07) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 -1px 0 rgba(82, 39, 255, .6); }
+.play__corner { position: absolute; z-index: 0; top: var(--s-4); pointer-events: none; }
+.play__corner--tl { left: var(--s-5); } .play__corner--tr { right: var(--s-5); }
+.play__box { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--s-3); padding: calc(var(--s-7) + var(--s-2)) var(--s-5) var(--s-5); }
+.play__box.is-live { height: 70vh; min-height: 440px; padding: 0; touch-action: pan-y; }
 .play__box.is-live li { position: absolute; left: 0; top: 0; will-change: transform; cursor: grab; }
 .play__box.is-live li:active { cursor: grabbing; }
+
+/* the pills, one look per group */
+.pill { padding: .55em 1.05em; border-radius: var(--r-pill); user-select: none; white-space: nowrap; font: 400 clamp(18px, 2vw, 32px)/1 var(--display); text-transform: uppercase; transition: opacity .35s; }
+.pill--lang { background: var(--fg); color: var(--ink); }
+.pill--fw { color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
+.pill--data { background: var(--surface-2); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.pill--ml { background: var(--blue); color: #fff; box-shadow: 0 8px 24px -8px rgba(82, 39, 255, .8); }
+.pill--soft { background: rgba(242, 239, 233, .14); color: var(--fg); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.play__bin[data-focus] .pill { opacity: .18; }
+.play__bin[data-focus="lang"] .pill--lang, .play__bin[data-focus="fw"] .pill--fw, .play__bin[data-focus="data"] .pill--data,
+.play__bin[data-focus="ml"] .pill--ml, .play__bin[data-focus="soft"] .pill--soft { opacity: 1; }
+@media (max-width: 760px) {
+  .play__head { grid-template-columns: 1fr; }
+  .play__aside { justify-items: start; }
+  .play__keys { justify-content: flex-start; }
+  .play__corner--tl { display: none; }
+}
 
 /* ---------- Contact ---------- */
 .contact { position: relative; display: grid; padding: var(--sec-y) 0 0; overflow: hidden; }
