@@ -84,24 +84,6 @@ document.querySelectorAll('.hn').forEach((row) => {
   row.replaceChildren(...chars, ...(dot ? [dot] : []));
   heroChars.push(...chars);
 });
-if (fine && !reduce) {
-  // Letters rise and stretch upward as the cursor nears them.
-  gsap.set(heroChars, { transformOrigin: '50% 100%' });
-  const set = heroChars.map((l) => ({ y: gsap.quickTo(l, 'yPercent', { duration: 0.5, ease: 'power3' }), s: gsap.quickTo(l, 'scaleY', { duration: 0.5, ease: 'power3' }) }));
-  const heroEl = document.querySelector('.hero');
-  let centers = [];
-  const measureChars = () => { centers = heroChars.map((l) => { const r = l.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
-  heroEl.addEventListener('pointerenter', measureChars);
-  heroEl.addEventListener('pointermove', (e) => {
-    if (!centers.length) measureChars();
-    heroChars.forEach((_, i) => {
-      const k = Math.max(0, 1 - Math.hypot(e.clientX - centers[i][0], (e.clientY - centers[i][1]) * 1.4) / (innerWidth * 0.18));
-      set[i].y(-10 * k); set[i].s(1 + 0.14 * k);
-    });
-  });
-  heroEl.addEventListener('pointerleave', () => set.forEach((q) => { q.y(0); q.s(1); }));
-  addEventListener('resize', () => { centers = []; });
-}
 
 // Typed intro: real things from his résumé, in his voice.
 const LINES = ['I build MCP servers.', 'I make models read the manual.', 'I connect AI agents to real systems.', 'I study two degrees at once.', 'I help juniors get placed.'];
