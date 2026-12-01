@@ -336,7 +336,7 @@ main { position: relative; z-index: 1; }
 .work { position: relative; padding: var(--sec-y) var(--gut) 0; }
 .work .sec-head { margin-bottom: 0; }
 .ring { position: relative; height: 100svh; margin: 0 calc(var(--gut) * -1); overflow: hidden; perspective: 1500px; perspective-origin: 50% 45%;
-  --cw: clamp(300px, 54vw, 880px); --ch: calc(var(--cw) * .56); --step: calc(360deg / var(--n)); --r: calc(var(--cw) * .98); --rise: calc(var(--ch) * .42); }
+  --cw: clamp(300px, 54vw, 880px); --ch: calc(var(--cw) * .62); --step: calc(360deg / var(--n)); --r: calc(var(--cw) * .98); --rise: calc(var(--ch) * .42); }
 .ring__stage { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; transform: rotateX(6deg) rotateZ(-2deg); }
 /* the ring sits back by its radius, so the card facing you is at the screen plane; JS turns it with the scroll */
 .ring__spin { position: relative; width: var(--cw); height: var(--ch); transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)); }
@@ -374,6 +374,9 @@ main { position: relative; z-index: 1; }
 .card__k { margin-left: auto; padding: 6px 10px; border-radius: var(--r-pill); background: rgba(82, 39, 255, .16); color: #b7a6ff; white-space: nowrap; }
 .card__t { margin-top: var(--s-4); font: 600 clamp(24px, 2.4vw, 40px)/1.05 var(--sans); letter-spacing: -.03em; }
 .card__d { font: 300 clamp(13px, .95vw, 15px)/1.45 var(--sans); color: var(--fg-2); }
+.card__cs { display: grid; gap: var(--s-2); }
+.card__cs > span { display: grid; grid-template-columns: 4.6em 1fr; gap: var(--s-3); }
+.card__cs b { font: 500 var(--t-label)/1.9 var(--mono, monospace); text-transform: uppercase; letter-spacing: .06em; color: var(--fg); }
 .card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .card__tags li { padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--line-2); font: 400 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2); }
 .card__btn { align-self: flex-start; margin-top: var(--s-2); height: 40px; padding: 0 var(--s-4); font-size: 14px; }
@@ -468,7 +471,7 @@ main { position: relative; z-index: 1; }
 .play__corner { position: absolute; z-index: 0; top: var(--s-4); pointer-events: none; }
 .play__corner--tl { left: var(--s-5); } .play__corner--tr { right: var(--s-5); }
 .play__box { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--s-3); padding: calc(var(--s-7) + var(--s-2)) var(--s-5) var(--s-5); }
-.play__box.is-live { height: 70vh; min-height: 440px; padding: 0; touch-action: pan-y; }
+.play__box.is-live { height: 46vh; min-height: 340px; padding: 0; touch-action: pan-y; }
 .play__box.is-live li { position: absolute; left: 0; top: 0; will-change: transform; cursor: grab; }
 .play__box.is-live li:active { cursor: grabbing; }
 

@@ -114,7 +114,9 @@ const GREETINGS = ['Hello', 'नमस्ते', 'Bonjour', 'Ciao', 'Olá', '�
 
 async function boot() {
   lenis?.stop();
-  if (reduce) { pre.remove(); return showChoice(); }
+  let seen = false;
+  try { seen = sessionStorage.getItem('pk-pre') === '1'; sessionStorage.setItem('pk-pre', '1'); } catch {}
+  if (reduce || seen) { pre.remove(); return showChoice(); }
   const word = pre.querySelector('.pre__word');
   const txt = pre.querySelector('.pre__txt');
   const path = pre.querySelector('.pre__curve path');
@@ -128,10 +130,10 @@ async function boot() {
 
   // First greeting lingers, the rest flash by.
   gsap.fromTo(word, { opacity: 0 }, { opacity: 1, duration: 1, delay: 0.2 });
-  await Promise.all([new Promise((r) => setTimeout(r, 700)), document.fonts.load('400 100px Anton').catch(() => {})]);
+  await Promise.all([new Promise((r) => setTimeout(r, 450)), document.fonts.load('400 100px Anton').catch(() => {})]);
   for (let i = 1; i < GREETINGS.length; i++) {
     txt.textContent = GREETINGS[i];
-    await new Promise((r) => setTimeout(r, 110));
+    await new Promise((r) => setTimeout(r, 75));
   }
   await new Promise((r) => setTimeout(r, 150));
 
@@ -541,8 +543,6 @@ if (fine && !reduce) {
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; // 0..1
       if (!inside) {
         inside = true; card.classList.add('is-hover');
-        const t = num.textContent; let k = 0;
-        const flick = setInterval(() => { num.textContent = String((Math.random() * 99) | 0).padStart(2, '0'); if (++k > 6) { clearInterval(flick); num.textContent = t; } }, 45);
       }
       face.style.setProperty('--mx', `${px * 100}%`); face.style.setProperty('--my', `${py * 100}%`);
       rx((0.5 - py) * 14); ry((px - 0.5) * 18); s(1.035); hv(1);
@@ -762,27 +762,6 @@ if (!reduce) {
     const lean = gsap.quickTo('.h2, .about__text, .xp__what h3', 'skewY', { duration: 0.6, ease: 'power3' });
     lenis.on('scroll', ({ velocity }) => lean(gsap.utils.clamp(-2.5, 2.5, velocity * 0.06)));
   }
-}
-
-if (fine && !reduce) {
-  // Magnetic controls: they lean toward the cursor and spring back when it leaves.
-  document.querySelectorAll('.btn, .nav__cta, .sound, .nav__mark, .foot a, .contact__mail').forEach((el) => {
-    const strength = el.classList.contains('contact__mail') ? 0.12 : 0.32;
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      xTo((e.clientX - r.left - r.width / 2) * strength); yTo((e.clientY - r.top - r.height / 2) * strength);
-    });
-    el.addEventListener('pointerleave', () => gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)', overwrite: true }));
-  });
-  // Hero depth: the typed line and buttons drift slightly against the cursor.
-  const heroEl = document.querySelector('.hero');
-  const px = gsap.quickTo('.hero__row', 'x', { duration: 1, ease: 'power3' }), py = gsap.quickTo('.hero__row', 'y', { duration: 1, ease: 'power3' });
-  heroEl.addEventListener('pointermove', (e) => {
-    const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-    px(nx * -14); py(ny * -10);
-  });
-  heroEl.addEventListener('pointerleave', () => { px(0); py(0); });
 }
 
 boot();
