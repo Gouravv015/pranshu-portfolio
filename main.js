@@ -662,7 +662,14 @@ if (me && !reduce) {
     face: ['Hey!', 'Personal space?', 'Ow.'],
   };
   const MAD = ['Bas.', 'Enough!', 'Patience: gone.', 'Seriously?'];
-  let patience = 100, pulls = 0, hideSay = 0, puller = null;
+  const POKE = {
+    nose: ['Boop?', 'Did you just boop me?'], eye: ['My eye!', 'Ow, the eye.'], ear: ['Hello?', 'Yes?'],
+    cheek: ['Poke.', 'Hm?'], hair: ['Careful.', 'Hm?'], face: ['Hey.', 'Yes?', 'Can I help you?'],
+  };
+  const LETGO = ['Thank you.', 'Better.', 'Phew.', 'Much better.'];
+  const GRUMBLE = ['Hmph.', "Don't.", 'I saw that.'];
+  const HELLO = ['Oh, hi.', 'Hello there.', 'You found me.', "Go on, I'm used to it."];
+  let patience = 100, pulls = 0, pokes = 0, hideSay = 0, puller = null, helloAt = 0;
   const paint = () => {
     const lit = Math.ceil(patience / 10);
     segs.forEach((s, i) => s.classList.toggle('is-off', i >= lit));
@@ -682,7 +689,7 @@ if (me && !reduce) {
   setInterval(() => { if (patience < 100 && !me.querySelector('.is-grabbing')) { patience = Math.min(100, patience + 2); paint(); } }, 1200);
   ScrollTrigger.create({
     trigger: '.talk', start: 'top bottom', once: true,
-    onEnter: () => import('./character.js?v=2').then(({ createPuller }) => {
+    onEnter: () => import('./character.js?v=5').then(({ createPuller }) => {
       puller = createPuller({
         box: me, img: me.querySelector('.talk__img'), canvas: me.querySelector('.talk__gl'), hit: me.querySelector('.talk__hit'),
         onPull: (part) => {
@@ -691,9 +698,29 @@ if (me && !reduce) {
           else if (patience < 35) speak(MAD[pulls % MAD.length], true);
           else { const l = LINES[part] || LINES.face; speak(l[pulls % l.length]); }
         },
+        // letting go: relief while he's patient, a grumble once he isn't
+        onRelease: () => {
+          if (patience > 45) { puller.express('smile', 0.9, 900); speak(LETGO[pulls % LETGO.length]); }
+          else speak(GRUMBLE[pulls % GRUMBLE.length], patience < 35);
+        },
+        // a tap without a drag: a poke costs a little patience too
+        onPoke: (part) => {
+          pokes += 1; patience = Math.max(0, patience - 3); paint();
+          const l = POKE[part] || POKE.face;
+          speak(patience < 35 ? MAD[pokes % MAD.length] : l[pokes % l.length], patience < 35);
+        },
         onAnger: (a) => me.classList.toggle('is-fuming', a > 0.55),
       });
-      if (puller) { contactSec.classList.add('has-puller'); paint(); }
+      if (puller) {
+        contactSec.classList.add('has-puller'); paint();
+        // say hello (and smile) when the pointer arrives on him, at most every few seconds
+        me.querySelector('.talk__hit').addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse' || performance.now() - helloAt < 6000 || me.querySelector('.is-grabbing')) return;
+          helloAt = performance.now();
+          if (patience > 45) { puller.express('smile', 0.7, 1200); speak(HELLO[Math.floor(helloAt / 6000) % HELLO.length]); }
+          else { puller.express('squintL', 0.6, 900); speak(GRUMBLE[0], patience < 35); }
+        });
+      }
     }).catch(() => { /* no WebGL or three.js: he stays a still picture */ }),
   });
 }
