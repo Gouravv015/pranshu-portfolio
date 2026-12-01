@@ -179,7 +179,7 @@ function enterPortfolio() {
   gsap.timeline()
     // PRANSHU rises letter by letter from below its baseline
     .from(heroChars, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: 0.06, onComplete: () => row.classList.remove('is-masked') }, 0)
-    .from('.hero__hi, .hero__type, .hero__cta > *', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.6)
+    .from('.hero__type, .hero__cta > *', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.6)
     .add(startTyping, 1.4)
     .from('.nav > *', { yPercent: -120, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.06 }, 0.5)
     .from('.hero__ui > *', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }, 0.7);
@@ -802,12 +802,11 @@ if (fine && !reduce) {
   // Hero depth: the typed line and buttons drift slightly against the cursor.
   const heroEl = document.querySelector('.hero');
   const px = gsap.quickTo('.hero__row', 'x', { duration: 1, ease: 'power3' }), py = gsap.quickTo('.hero__row', 'y', { duration: 1, ease: 'power3' });
-  const lx = gsap.quickTo('.hero__hi', 'x', { duration: 1.2, ease: 'power3' });
   heroEl.addEventListener('pointermove', (e) => {
     const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-    px(nx * -14); py(ny * -10); lx(nx * 18);
+    px(nx * -14); py(ny * -10);
   });
-  heroEl.addEventListener('pointerleave', () => { px(0); py(0); lx(0); });
+  heroEl.addEventListener('pointerleave', () => { px(0); py(0); });
 }
 
 boot();

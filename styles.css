@@ -372,7 +372,6 @@ main { position: relative; z-index: 1; }
 
 /* ---------- Contact ---------- */
 .contact { position: relative; display: grid; padding: var(--sec-y) 0 0; overflow: hidden; }
-.contact__k { padding: 0 var(--gut); }
 /* Contact centrepiece: Pranshu as a character you can pull around (the heading text is for screen readers) */
 .talk { --h: clamp(380px, 66vh, 700px); position: relative; isolation: isolate; height: var(--h); margin: var(--s-5) 0 var(--s-6); }
 .talk__me { position: absolute; left: 0; right: 0; bottom: 0; margin-inline: auto; height: var(--h); width: calc(var(--h) * 773 / 990); pointer-events: none; user-select: none; } /* centred by auto margins: GSAP owns transform */

@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=112">
+<link rel="stylesheet" href="styles.css?v=113">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="main.js?v=111"></script>
+<script type="module" src="main.js?v=112"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -92,7 +92,6 @@
 <main id="main">
   <!-- ============ HERO: the name, edge to edge ============ -->
   <section class="hero" id="top" data-scene="0" aria-labelledby="hero-title">
-    <p class="hero__hi label">[00] Hi, I'm</p>
     <h1 id="hero-title" class="hero__name">
       <span class="sr-only">Pranshu Kumar</span>
       <span class="hn" aria-hidden="true">Pranshu</span>
@@ -115,7 +114,6 @@
 
   <!-- ============ ABOUT: one sentence, lit up as you read it ============ -->
   <section class="about" id="about" data-scene="1" aria-labelledby="about-title">
-    <p class="label">[01] About</p>
     <h2 id="about-title" class="sr-only">About</h2>
     <p class="about__text" data-read>I build the plumbing between <em>AI models</em> and the real world: the auth flow, the retrieval step, the check that stops a bad deploy.</p>
     <div class="about__foot">
@@ -137,7 +135,6 @@
   <!-- ============ EXPERIENCE: a light panel that wipes open ============ -->
   <section class="exp" id="experience" data-scene="2" aria-labelledby="exp-title">
     <header class="sec-head">
-      <p class="label">[02] Experience</p>
       <h2 id="exp-title" class="h2" data-split>Where it ran <em>for real.</em></h2>
     </header>
     <ol class="xp">
@@ -165,7 +162,6 @@
   <!-- ============ WORK: numbered cards on a scroll-driven 3D ring ============ -->
   <section class="work" id="work" data-scene="3" aria-labelledby="work-title">
     <header class="sec-head">
-      <p class="label">[03] Selected work</p>
       <h2 id="work-title" class="h2" data-split>Things that <em>retrieve,</em> remember &amp; connect.</h2>
     </header>
     <div class="ring" style="--n:6">
@@ -186,7 +182,6 @@
   <!-- ============ TOOLBOX: skills you can throw around ============ -->
   <section class="play" id="toolbox" data-scene="4" aria-labelledby="play-title">
     <header class="sec-head">
-      <p class="label">[04] Toolbox</p>
       <h2 id="play-title" class="h2" data-split>Go on, throw <em>them</em> around.</h2>
     </header>
     <ul class="play__box" aria-label="Skills">
@@ -198,7 +193,6 @@
 
   <!-- ============ CONTACT ============ -->
   <section class="contact" id="contact" data-scene="5" aria-labelledby="contact-title">
-    <p class="label contact__k">[05] Contact</p>
     <h2 id="contact-title" class="talk"><span class="sr-only">Get in touch</span><span class="talk__me" aria-hidden="true"><img class="talk__img" src="assets/pranshu-character.webp" alt="" width="773" height="990" loading="lazy" decoding="async"><canvas class="talk__gl"></canvas><span class="talk__hit" data-cursor="Pull"></span><span class="talk__say"></span><span class="talk__steam talk__steam--l"><i></i><i></i><i></i></span><span class="talk__steam talk__steam--r"><i></i><i></i><i></i></span></span></h2>
     <!-- The toy: pull him around; his patience runs out -->
     <div class="pull" aria-hidden="true">
