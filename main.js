@@ -25,7 +25,6 @@ if (!reduce && window.Lenis) {
 function goTo(hash) {
   const el = hash === '#top' ? null : document.querySelector(hash);
   if (hash !== '#top' && !el) return false;
-  // sections may be held in place (sticky), so aim for where they sit in the page's flow
   const top = !el ? 0 : el.parentElement?.tagName === 'MAIN' ? flowTop(el) : el.getBoundingClientRect().top + scrollY;
   if (lenis) lenis.scrollTo(top, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
   else scrollTo({ top });
@@ -476,28 +475,8 @@ if (!reduce) {
   });
 }
 
-/* ================= Stacked sections: one passes, then the next arrives =================
-   Each section is sticky with a negative top equal to how much taller than the screen it is, so it scrolls
-   normally until its end reaches the bottom of the screen and then holds still. The next section slides up
-   over it, and while that happens the held one shrinks back and darkens. (CSS sticky rather than GSAP pins:
-   the Work section already pins its ring inside, and pins can't nest.) */
-const sections = [...document.querySelectorAll('main > section')];
-// where a section sits in the page's flow, ignoring any sticky offset it has right now
+// where a section sits in the page's flow
 const flowTop = (el) => { let y = el.parentElement.offsetTop; for (const s of el.parentElement.children) { if (s === el) break; y += s.offsetHeight; } return y; };
-if (!reduce) {
-  root.classList.add('is-stacked');
-  const setStick = () => sections.forEach((s) => s.style.setProperty('--stick', `${Math.min(0, innerHeight - s.offsetHeight)}px`));
-  setStick();
-  // measure with sections in normal flow, so no trigger is measured while its section is being held
-  ScrollTrigger.addEventListener('refreshInit', () => root.classList.remove('is-stacked'));
-  ScrollTrigger.addEventListener('refresh', () => { setStick(); root.classList.add('is-stacked'); });
-  sections.slice(0, -1).forEach((sec, i) => {
-    gsap.fromTo(sec, { scale: 1, '--dim': 0 }, {
-      scale: 0.9, '--dim': 0.7, ease: 'none', immediateRender: false,
-      scrollTrigger: { trigger: sections[i + 1], start: 'top bottom', end: 'top top', scrub: true },
-    });
-  });
-}
 
 /* ================= Section tracking (drives the ambient sound's mood) ================= */
 let anchors = [];
