@@ -671,6 +671,20 @@ if (fine && !reduce) {
   gsap.fromTo(letters, { yPercent: 0 }, { yPercent: -14, transformOrigin: '50% 100%', stagger: { each: 0.05, yoyo: true, repeat: 1 }, duration: 0.4, ease: 'power2.out', scrollTrigger: { trigger: talk, start: 'top 80%', once: true } });
 }
 
+// Pranshu's character pops up from behind the words when Contact arrives, then leans toward the cursor.
+const me = document.querySelector('.talk__me');
+if (me && !reduce) {
+  gsap.from(me, { yPercent: 38, duration: 1.2, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.talk', start: 'top 75%', once: true } });
+  if (fine) {
+    gsap.set(me, { transformOrigin: '50% 100%' });
+    const mx = gsap.quickTo(me, 'x', { duration: 0.9, ease: 'power3' });
+    const rot = gsap.quickTo(me, 'rotation', { duration: 0.9, ease: 'power3' });
+    const sec = document.querySelector('.contact');
+    sec.addEventListener('pointermove', (e) => { const k = e.clientX / innerWidth - 0.5; mx(k * 28); rot(k * 4); });
+    sec.addEventListener('pointerleave', () => { mx(0); rot(0); });
+  }
+}
+
 /* ================= Micro-interactions ================= */
 // Section labels decode: random glyphs settle into the real text, left to right.
 const GLYPHS = '!<>-_/[]{}=+*^?#01';

@@ -364,12 +364,18 @@ main { position: relative; z-index: 1; }
 /* ---------- Contact ---------- */
 .contact { position: relative; display: grid; padding: var(--sec-y) 0 0; overflow: hidden; }
 .contact__k { padding: 0 var(--gut); }
-.talk { margin: var(--s-5) 0 var(--s-7); text-align: center; }
-.talk__vis { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(72px, 15.5vw, 300px); line-height: .82; letter-spacing: 0; text-transform: uppercase; white-space: nowrap; }
+.talk { --ts: clamp(72px, 15.5vw, 300px); position: relative; isolation: isolate; margin: var(--s-5) 0 var(--s-7); padding-top: calc(var(--ts) * 2.55); text-align: center; }
+/* Pranshu as a character, standing behind the words: his chin sits just above the letters, which cover his shoulders */
+.talk__me { position: absolute; z-index: -1; left: 0; right: 0; margin-inline: auto; bottom: calc(var(--ts) * .14); height: calc(var(--ts) * 3.3); width: auto; max-width: none; pointer-events: none; user-select: none; } /* centred by auto margins: GSAP owns transform */
+.talk__vis { display: block; font-family: var(--display); font-weight: 400; font-size: var(--ts); line-height: .82; letter-spacing: 0; text-transform: uppercase; white-space: nowrap; }
 .talk__vis .ch { display: inline-block; }
 .talk__word { display: inline-block; white-space: nowrap; }
 .contact > * { min-width: 0; }
-@media (max-width: 600px) { .talk__vis { white-space: normal; font-size: 23vw; line-height: .86; } }
+@media (max-width: 600px) {
+  .talk { --ts: 23vw; padding-top: calc(var(--ts) * 2.2); }
+  .talk__vis { white-space: normal; line-height: .86; }
+  .talk__me { height: calc(var(--ts) * 2.9); bottom: calc(var(--ts) * 1.02); }
+}
 .contact__mail { justify-self: center; max-width: calc(100% - 2 * var(--gut)); font: 300 clamp(22px, 3.4vw, 56px)/1.1 var(--sans); letter-spacing: -.02em; overflow-wrap: anywhere; position: relative; }
 .contact__mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: right; transition: transform .7s var(--ease); }
 .contact__mail:hover::after, .contact__mail:focus-visible::after { transform: scaleX(1); transform-origin: left; }
