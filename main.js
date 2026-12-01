@@ -467,6 +467,11 @@ if (!reduce) {
     gsap.to(c, { v: end, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => { el.textContent = c.v.toFixed(dec) + suffix; } });
   });
 
+  // Experience: the light panel starts as a smaller rounded rectangle and grows to full bleed as it scrolls in.
+  gsap.fromTo('.exp', { clipPath: 'inset(16% 12% 0% 12% round 48px)' }, {
+    clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+    scrollTrigger: { trigger: '.exp', start: 'top bottom', end: 'top 25%', scrub: 1 },
+  });
 }
 
 /* ================= Section tracking (drives the ambient sound's mood) ================= */
