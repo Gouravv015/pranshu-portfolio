@@ -210,7 +210,10 @@ img { display: block; max-width: 100%; }
 /* over the light experience panel the nav turns dark */
 .nav.on-light { color: var(--ink); }
 .nav.on-light::before { background: rgba(242, 239, 233, .45); }
-.nav__mark { font: 400 18px/1 var(--display); letter-spacing: 0; }
+.nav__mark { flex: none; display: block; width: var(--ctl-h); height: var(--ctl-h); border-radius: 50%; overflow: hidden; background: var(--blue); box-shadow: 0 0 0 1px var(--line-2); transition: box-shadow .3s; }
+.nav__mark img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translateY(6%) scale(1.06); transition: transform .5s var(--ease); }
+.nav__mark:hover, .nav__mark:focus-visible { box-shadow: 0 0 0 2px var(--fg); }
+.nav__mark:hover img, .nav__mark:focus-visible img { transform: translateY(2%) scale(1.14) rotate(-4deg); }
 /* Sound toggle: four bars that breathe while sound is on */
 /* dim the contents, not the button: GSAP animates the button's own opacity on entrance */
 .sound__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
