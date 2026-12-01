@@ -671,18 +671,55 @@ if (fine && !reduce) {
   gsap.fromTo(letters, { yPercent: 0 }, { yPercent: -14, transformOrigin: '50% 100%', stagger: { each: 0.05, yoyo: true, repeat: 1 }, duration: 0.4, ease: 'power2.out', scrollTrigger: { trigger: talk, start: 'top 80%', once: true } });
 }
 
-// Pranshu's character pops up from behind the words when Contact arrives, then leans toward the cursor.
+// Pranshu's character pops up from behind the words when Contact arrives. Then you can pull him around:
+// hair, nose, cheeks... he answers back, and his patience runs down with every pull.
 const me = document.querySelector('.talk__me');
 if (me && !reduce) {
   gsap.from(me, { yPercent: 38, duration: 1.2, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.talk', start: 'top 75%', once: true } });
-  if (fine) {
-    gsap.set(me, { transformOrigin: '50% 100%' });
-    const mx = gsap.quickTo(me, 'x', { duration: 0.9, ease: 'power3' });
-    const rot = gsap.quickTo(me, 'rotation', { duration: 0.9, ease: 'power3' });
-    const sec = document.querySelector('.contact');
-    sec.addEventListener('pointermove', (e) => { const k = e.clientX / innerWidth - 0.5; mx(k * 28); rot(k * 4); });
-    sec.addEventListener('pointerleave', () => { mx(0); rot(0); });
-  }
+  const contactSec = document.querySelector('.contact');
+  const say = me.querySelector('.talk__say'), hud = document.querySelector('.pull');
+  const segs = [...hud.querySelectorAll('.pull__bar i')], pct = hud.querySelector('.pull__pct'), count = hud.querySelector('.pull__n b');
+  const LINES = {
+    hair: ['Not the hair!', 'That took effort.', 'Hands off the quiff.'],
+    nose: ['Boop. Rude.', 'That\'s attached.', 'My nose!'],
+    cheek: ['Not a stress ball.', 'Ow, the cheek.', 'Squish denied.'],
+    ear: ['I\'m listening!', 'Ear. Attached. Please.'],
+    eye: ['Eyes up here.', 'I need those.'],
+    moustache: ['The moustache stays.', 'Load-bearing moustache.'],
+    chin: ['Chin up, apparently.', 'Mind the beard.'],
+    hand: ['That hand had a job.', 'I was pointing!'],
+    shirt: ['My good shirt!', 'Careful, lanyard.'],
+    face: ['Hey!', 'Personal space?', 'Ow.'],
+  };
+  let patience = 100, pulls = 0, hideSay = 0;
+  const paint = () => {
+    const lit = Math.ceil(patience / 10);
+    segs.forEach((s, i) => s.classList.toggle('is-off', i >= lit));
+    pct.textContent = `${patience}%`;
+    count.textContent = pulls;
+    hud.classList.toggle('is-out', patience === 0);
+  };
+  const speak = (text) => {
+    say.textContent = text;
+    say.classList.remove('is-on'); void say.offsetWidth; say.classList.add('is-on');
+    clearTimeout(hideSay); hideSay = setTimeout(() => say.classList.remove('is-on'), 1800);
+  };
+  // patience slowly comes back while he's left alone
+  setInterval(() => { if (patience < 100 && !me.querySelector('.is-grabbing')) { patience = Math.min(100, patience + 2); paint(); } }, 1200);
+  ScrollTrigger.create({
+    trigger: '.talk', start: 'top bottom', once: true,
+    onEnter: () => import('./character.js?v=1').then(({ createPuller }) => {
+      const p = createPuller({
+        box: me, img: me.querySelector('.talk__img'), canvas: me.querySelector('.talk__gl'), hit: me.querySelector('.talk__hit'),
+        onPull: (part) => {
+          pulls += 1; patience = Math.max(0, patience - 9); paint();
+          if (patience === 0) speak('Okay. Just email me.');
+          else { const l = LINES[part] || LINES.face; speak(l[pulls % l.length]); }
+        },
+      });
+      if (p) { contactSec.classList.add('has-puller'); paint(); }
+    }).catch(() => { /* no WebGL or three.js: he stays a still picture */ }),
+  });
 }
 
 /* ================= Micro-interactions ================= */
