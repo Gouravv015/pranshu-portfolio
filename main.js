@@ -640,39 +640,9 @@ function startPhysics() {
   });
 }
 
-/* ================= Contact: letters rise toward the cursor ================= */
-const talk = document.querySelector('.talk__vis');
-// each word's letters are held together, and a real space between words lets the phrase
-// break onto two lines on narrow screens without splitting a word
-const letters = [];
-const talkParts = talk.textContent.split(' ').flatMap((word, wi) => {
-  const w = Object.assign(document.createElement('span'), { className: 'talk__word' });
-  [...word].forEach((c) => { const l = Object.assign(document.createElement('span'), { className: 'ch', textContent: c }); w.append(l); letters.push(l); });
-  return wi ? [document.createTextNode(' '), w] : [w];
-});
-talk.replaceChildren(...talkParts);
-if (fine && !reduce) {
-  gsap.set(letters, { transformOrigin: '50% 100%' });
-  const setters = letters.map((l) => ({ y: gsap.quickTo(l, 'yPercent', { duration: 0.6, ease: 'power3' }), s: gsap.quickTo(l, 'scaleY', { duration: 0.6, ease: 'power3' }) }));
-  let rects = [];
-  const measure = () => { rects = letters.map((l) => { const r = l.getBoundingClientRect(); return r.left + r.width / 2; }); };
-  ScrollTrigger.addEventListener('refresh', measure);
-  const sec = document.querySelector('.contact');
-  sec.addEventListener('pointerenter', measure);
-  sec.addEventListener('pointermove', (e) => {
-    letters.forEach((_, i) => {
-      const k = Math.max(0, 1 - Math.abs(e.clientX - rects[i]) / (innerWidth * 0.22));
-      setters[i].y(-14 * k); setters[i].s(1 + 0.18 * k);
-    });
-  });
-  sec.addEventListener('pointerleave', () => setters.forEach((q) => { q.y(0); q.s(1); }));
-} else if (!reduce) {
-  // touch screens: one wave runs through the letters when the section scrolls in
-  gsap.fromTo(letters, { yPercent: 0 }, { yPercent: -14, transformOrigin: '50% 100%', stagger: { each: 0.05, yoyo: true, repeat: 1 }, duration: 0.4, ease: 'power2.out', scrollTrigger: { trigger: talk, start: 'top 80%', once: true } });
-}
-
-// Pranshu's character pops up from behind the words when Contact arrives. Then you can pull him around:
-// hair, nose, cheeks... he answers back, and his patience runs down with every pull.
+/* ================= Contact: Pranshu, to be pulled around ================= */
+// He rises into view when Contact arrives. Then you can pull his hair, nose, cheeks... he answers back, his
+// patience runs down with every pull, and the lower it gets (and the harder you pull) the angrier he looks.
 const me = document.querySelector('.talk__me');
 if (me && !reduce) {
   gsap.from(me, { yPercent: 38, duration: 1.2, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.talk', start: 'top 75%', once: true } });
@@ -687,20 +657,24 @@ if (me && !reduce) {
     eye: ['Eyes up here.', 'I need those.'],
     moustache: ['The moustache stays.', 'Load-bearing moustache.'],
     chin: ['Chin up, apparently.', 'Mind the beard.'],
-    hand: ['That hand had a job.', 'I was pointing!'],
+    brow: ['Watch the eyebrows.', 'Brows are structural.'],
     shirt: ['My good shirt!', 'Careful, lanyard.'],
     face: ['Hey!', 'Personal space?', 'Ow.'],
   };
-  let patience = 100, pulls = 0, hideSay = 0;
+  const MAD = ['Bas.', 'Enough!', 'Patience: gone.', 'Seriously?'];
+  let patience = 100, pulls = 0, hideSay = 0, puller = null;
   const paint = () => {
     const lit = Math.ceil(patience / 10);
     segs.forEach((s, i) => s.classList.toggle('is-off', i >= lit));
     pct.textContent = `${patience}%`;
     count.textContent = pulls;
     hud.classList.toggle('is-out', patience === 0);
+    // calm above 70% patience, then crosser all the way down to zero
+    puller?.setAnger(Math.max(0, (70 - patience) / 70) ** 0.9);
   };
-  const speak = (text) => {
+  const speak = (text, mad = false) => {
     say.textContent = text;
+    say.classList.toggle('is-mad', mad);
     say.classList.remove('is-on'); void say.offsetWidth; say.classList.add('is-on');
     clearTimeout(hideSay); hideSay = setTimeout(() => say.classList.remove('is-on'), 1800);
   };
@@ -708,16 +682,18 @@ if (me && !reduce) {
   setInterval(() => { if (patience < 100 && !me.querySelector('.is-grabbing')) { patience = Math.min(100, patience + 2); paint(); } }, 1200);
   ScrollTrigger.create({
     trigger: '.talk', start: 'top bottom', once: true,
-    onEnter: () => import('./character.js?v=1').then(({ createPuller }) => {
-      const p = createPuller({
+    onEnter: () => import('./character.js?v=2').then(({ createPuller }) => {
+      puller = createPuller({
         box: me, img: me.querySelector('.talk__img'), canvas: me.querySelector('.talk__gl'), hit: me.querySelector('.talk__hit'),
         onPull: (part) => {
           pulls += 1; patience = Math.max(0, patience - 9); paint();
-          if (patience === 0) speak('Okay. Just email me.');
+          if (patience === 0) speak(pulls % 2 ? 'Bas. Just email me.' : MAD[pulls % MAD.length], true);
+          else if (patience < 35) speak(MAD[pulls % MAD.length], true);
           else { const l = LINES[part] || LINES.face; speak(l[pulls % l.length]); }
         },
+        onAnger: (a) => me.classList.toggle('is-fuming', a > 0.55),
       });
-      if (p) { contactSec.classList.add('has-puller'); paint(); }
+      if (puller) { contactSec.classList.add('has-puller'); paint(); }
     }).catch(() => { /* no WebGL or three.js: he stays a still picture */ }),
   });
 }

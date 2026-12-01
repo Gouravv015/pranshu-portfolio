@@ -4,26 +4,40 @@ import * as THREE from 'three';
 
 // Parts of the face, in the image's own coordinates (0..1, top-left origin), each with its own grab size.
 const REGIONS = [
-  { id: 'nose', u: 0.6, v: 0.53, r: 0.06, s: 0.07 },
-  { id: 'moustache', u: 0.6, v: 0.615, r: 0.07, s: 0.08 },
-  { id: 'eye', u: 0.47, v: 0.44, r: 0.06, s: 0.07 },
-  { id: 'eye', u: 0.69, v: 0.445, r: 0.06, s: 0.07 },
-  { id: 'cheek', u: 0.41, v: 0.56, r: 0.08, s: 0.1 },
-  { id: 'cheek', u: 0.76, v: 0.56, r: 0.07, s: 0.1 },
-  { id: 'ear', u: 0.25, v: 0.48, r: 0.08, s: 0.09 },
-  { id: 'chin', u: 0.58, v: 0.7, r: 0.09, s: 0.1 },
-  { id: 'hand', u: 0.86, v: 0.72, r: 0.16, s: 0.12 },
-  { id: 'hair', u: 0.5, v: 0.17, r: 0.3, s: 0.16 },
+  { id: 'nose', u: 0.69, v: 0.53, r: 0.06, s: 0.07 },
+  { id: 'moustache', u: 0.67, v: 0.605, r: 0.07, s: 0.08 },
+  { id: 'eye', u: 0.53, v: 0.43, r: 0.07, s: 0.07 },
+  { id: 'eye', u: 0.79, v: 0.44, r: 0.06, s: 0.07 },
+  { id: 'brow', u: 0.54, v: 0.36, r: 0.05, s: 0.07 },
+  { id: 'brow', u: 0.81, v: 0.36, r: 0.05, s: 0.07 },
+  { id: 'cheek', u: 0.5, v: 0.55, r: 0.08, s: 0.1 },
+  { id: 'cheek', u: 0.85, v: 0.55, r: 0.06, s: 0.09 },
+  { id: 'ear', u: 0.28, v: 0.47, r: 0.08, s: 0.09 },
+  { id: 'chin', u: 0.66, v: 0.7, r: 0.09, s: 0.1 },
+  { id: 'hair', u: 0.55, v: 0.15, r: 0.3, s: 0.16 },
   { id: 'shirt', u: 0.5, v: 0.92, r: 0.5, s: 0.14 },
 ];
 const region = (u, v) => REGIONS.find((p) => Math.hypot(u - p.u, (v - p.v) * 1.1) < p.r)
-  || (v < 0.33 ? REGIONS[9] : v > 0.78 ? REGIONS[10] : { id: 'face', s: 0.11 });
+  || (v < 0.3 ? REGIONS[10] : v > 0.76 ? REGIONS[11] : { id: 'face', s: 0.11 });
+
+// The angry face, as offsets that scale with anger (0..1): inner brows pull down and together, outer
+// brows lift, mouth corners drop. dx/dy are fractions of the picture's width; +dy is down.
+const SCOWL = [
+  { u: 0.64, v: 0.365, s: 0.045, dx: 0.014, dy: 0.03 },
+  { u: 0.755, v: 0.365, s: 0.04, dx: -0.012, dy: 0.028 },
+  { u: 0.45, v: 0.36, s: 0.04, dx: 0, dy: -0.01 },
+  { u: 0.88, v: 0.355, s: 0.035, dx: 0, dy: -0.008 },
+  { u: 0.57, v: 0.63, s: 0.035, dx: -0.004, dy: 0.02 },
+  { u: 0.77, v: 0.63, s: 0.035, dx: 0.004, dy: 0.02 },
+  { u: 0.53, v: 0.45, s: 0.035, dx: 0, dy: -0.008 }, // lower lids rise a little: a glare
+  { u: 0.79, v: 0.455, s: 0.03, dx: 0, dy: -0.007 },
+];
 
 const SEG_X = 44, SEG_Y = 50;
 const PAD = 0.3;          // the canvas reaches this far past the picture, so stretched parts aren't clipped
 const K = 260, DAMP = 11; // spring stiffness and damping (under-damped, so it wobbles)
 
-export function createPuller({ box, img, canvas, hit, onPull, onRelease }) {
+export function createPuller({ box, img, canvas, hit, onPull, onRelease, onAnger }) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
   catch { return null; }
@@ -37,6 +51,12 @@ export function createPuller({ box, img, canvas, hit, onPull, onRelease }) {
   const uv0 = new Float32Array(n * 2); // each vertex's place in the picture
   for (let i = 0; i < n; i++) { uv0[i * 2] = pos.getX(i) + 0.5; uv0[i * 2 + 1] = 0.5 - pos.getY(i); }
   const d = new Float32Array(n * 2), vel = new Float32Array(n * 2), w = new Float32Array(n);
+  const scowl = new Float32Array(n * 2); // per-vertex offset at full anger, in fractions of the width
+  for (let i = 0; i < n; i++) for (const f of SCOWL) {
+    const du = uv0[i * 2] - f.u, dv = (uv0[i * 2 + 1] - f.v) * 1.28, k = Math.exp(-(du * du + dv * dv) / (2 * f.s * f.s));
+    scowl[i * 2] += f.dx * k; scowl[i * 2 + 1] += f.dy * k;
+  }
+  let anger = 0, angerBase = 0, stretch = 0; // shown anger eases toward base + how hard you're pulling right now
   const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
   scene.add(new THREE.Mesh(geo, mat));
 
@@ -93,11 +113,12 @@ export function createPuller({ box, img, canvas, hit, onPull, onRelease }) {
     const len = Math.hypot(px, py), max = bw * 0.3;
     if (len > 0) { const k = (max * (1 - Math.exp(-len / max))) / len; px *= k; py *= k; }
     grab.px = px; grab.py = py;
+    stretch = Math.min(1, Math.hypot(px, py) / max);
     kick();
   }
   function up() {
     if (!grab) return;
-    grab = null;
+    grab = null; stretch = 0;
     hit.classList.remove('is-grabbing');
     onRelease?.();
     kick();
@@ -123,21 +144,36 @@ export function createPuller({ box, img, canvas, hit, onPull, onRelease }) {
     }
     return energy;
   }
+  const mesh = scene.children[0];
   function frame(now) {
     const dt = Math.min(0.033, (now - last) / 1000 || 0.016); last = now;
     let e = 0;
     for (let s = 0; s < 2; s++) e = step(dt / 2);
-    for (let i = 0; i < n; i++) pos.setXY(i, (uv0[i * 2] - 0.5) * bw + d[i * 2], (0.5 - uv0[i * 2 + 1]) * bh - d[i * 2 + 1]);
+    const target = Math.min(1, angerBase + stretch * 0.55 * (0.4 + angerBase));
+    anger += (target - anger) * Math.min(1, dt * 6);
+    const settling = Math.abs(target - anger) > 0.004;
+    // flush: skin goes red (dark hair and shirt barely change under a multiply)
+    mat.color.setRGB(1, 1 - 0.36 * anger, 1 - 0.42 * anger);
+    // shake when he's had enough
+    const sh = grab && anger > 0.8 ?(anger - 0.8) * 5 * bw * 0.006 : 0;
+    mesh.position.set((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh, 0);
+    for (let i = 0; i < n; i++) {
+      pos.setXY(i, (uv0[i * 2] - 0.5) * bw + d[i * 2] + scowl[i * 2] * anger * bw,
+        (0.5 - uv0[i * 2 + 1]) * bh - d[i * 2 + 1] - scowl[i * 2 + 1] * anger * bw);
+    }
     pos.needsUpdate = true;
     renderer.render(scene, camera);
-    if (grab || e > 0.02 * n) raf = requestAnimationFrame(frame);
-    else { d.fill(0); vel.fill(0); raf = 0; for (let i = 0; i < n; i++) pos.setXY(i, (uv0[i * 2] - 0.5) * bw, (0.5 - uv0[i * 2 + 1]) * bh); pos.needsUpdate = true; renderer.render(scene, camera); }
+    onAnger?.(anger);
+    if (grab || settling || sh > 0 || e > 0.02 * n) raf = requestAnimationFrame(frame);
+    else { d.fill(0); vel.fill(0); raf = 0; }
   }
   function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; img.style.visibility = ''; canvas.hidden = true; });
 
   return {
+    /** how cross he is before you pull, 0..1 (from his patience) */
+    setAnger(a) { angerBase = Math.max(0, Math.min(1, a)); kick(); },
     destroy() {
       cancelAnimationFrame(raf); ro.disconnect();
       hit.removeEventListener('pointerdown', down); hit.removeEventListener('pointermove', move);
