@@ -31,16 +31,19 @@ const ASPECT = 990 / 773; // picture height / width
 // Face shapes. Each entry moves the vertices near (u, v): dx/dy are fractions of the picture's width
 // (+dy is down); sy squashes (+) or stretches (-) the area vertically around v, which closes or opens an eye.
 const SHAPES = {
-  // anger: inner brows down and together, outer brows up, mouth corners down, lower lids up (a glare)
+  // anger: inner brows down hard and together, outer brows up, eyes narrowed, nostrils flared, deep frown
   scowl: [
-    { u: 0.64, v: 0.365, s: 0.045, dx: 0.014, dy: 0.03 },
-    { u: 0.755, v: 0.365, s: 0.04, dx: -0.012, dy: 0.028 },
-    { u: 0.45, v: 0.36, s: 0.04, dy: -0.01 },
-    { u: 0.88, v: 0.355, s: 0.035, dy: -0.008 },
-    { u: 0.57, v: 0.63, s: 0.035, dx: -0.004, dy: 0.02 },
-    { u: 0.77, v: 0.63, s: 0.035, dx: 0.004, dy: 0.02 },
-    { u: 0.53, v: 0.45, s: 0.035, dy: -0.008 },
-    { u: 0.79, v: 0.455, s: 0.03, dy: -0.007 },
+    { u: 0.64, v: 0.365, s: 0.05, dx: 0.024, dy: 0.05 },
+    { u: 0.755, v: 0.365, s: 0.045, dx: -0.02, dy: 0.046 },
+    { u: 0.45, v: 0.355, s: 0.045, dy: -0.018 },
+    { u: 0.88, v: 0.35, s: 0.04, dy: -0.015 },
+    { u: EYE_L[0], v: EYE_L[1], s: 0.034, sy: 0.42 }, // narrowed, glaring eyes
+    { u: EYE_R[0], v: EYE_R[1], s: 0.03, sy: 0.42 },
+    { u: 0.635, v: 0.545, s: 0.025, dx: -0.01 },      // nostrils flare
+    { u: 0.745, v: 0.545, s: 0.022, dx: 0.01 },
+    { u: 0.57, v: 0.63, s: 0.035, dx: -0.004, dy: 0.034 }, // deep frown
+    { u: 0.77, v: 0.63, s: 0.035, dx: 0.004, dy: 0.034 },
+    { u: 0.665, v: 0.61, s: 0.03, dy: -0.008 },       // upper lip tightens
   ],
   // surprise: brows shoot up, eyes open wide, jaw drops a touch
   surprise: [
@@ -245,7 +248,7 @@ export function createPuller({ box, img, canvas, hit, onPull, onRelease, onPoke,
     for (let s = 0; s < 2; s++) e = step(dt / 2);
 
     // what the face is heading toward
-    goal.scowl = Math.min(1, angerBase + stretch * 0.55 * (0.4 + angerBase));
+    goal.scowl = Math.min(1, angerBase + stretch * 0.8 * (0.5 + angerBase));
     goal.lookX = lookX; goal.lookY = lookY;
     if (now > nextBlink && !grab) { express('blink', 1, 90); nextBlink = now + 2200 + Math.random() * 3200; }
     let moving = false;
@@ -257,9 +260,9 @@ export function createPuller({ box, img, canvas, hit, onPull, onRelease, onPoke,
     }
     const anger = cur.scowl;
     // flush: skin goes red (dark hair and shirt barely change under a multiply)
-    mat.color.setRGB(1, 1 - 0.36 * anger, 1 - 0.42 * anger);
+    mat.color.setRGB(1, 1 - 0.55 * anger, 1 - 0.6 * anger);
     // shake when he's had enough
-    const sh = grab && anger > 0.8 ? (anger - 0.8) * 5 * bw * 0.006 : 0;
+    const sh = grab && anger > 0.65 ? (anger - 0.65) / 0.35 * bw * 0.009 : 0;
     mesh.position.set((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh, 0);
 
     for (let i = 0; i < n; i++) {

@@ -238,6 +238,15 @@ img { display: block; max-width: 100%; }
 
 
 main { position: relative; z-index: 1; }
+/* Stacked sections: each one holds still once its end reaches the bottom of the screen, and the next slides up
+   over it while it shrinks back and darkens. --stick (set by JS) is how far up it sits when held. */
+.is-stacked main > section { position: sticky; top: var(--stick, 0px); background: var(--bg); transform-origin: 50% 100%; }
+.is-stacked main > section.exp { background: var(--fg); }
+.is-stacked main > section::after { content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none; background: #000; opacity: var(--dim, 0); }
+.is-stacked main > section + section { box-shadow: 0 -24px 60px -10px rgba(0, 0, 0, .55); }
+.is-stacked main > section:nth-child(1) { z-index: 1; } .is-stacked main > section:nth-child(2) { z-index: 2; }
+.is-stacked main > section:nth-child(3) { z-index: 3; } .is-stacked main > section:nth-child(4) { z-index: 4; }
+.is-stacked main > section:nth-child(5) { z-index: 5; } .is-stacked main > section:nth-child(6) { z-index: 6; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; display: grid; align-content: center; gap: var(--stack); min-height: 100svh; padding: var(--s-9) var(--gut) calc(var(--s-9) + var(--s-7)); overflow: hidden; }
@@ -377,7 +386,7 @@ main { position: relative; z-index: 1; }
 .has-puller .pull { display: flex; }
 .has-puller .talk__hit { display: block; }
 /* steam from his ears once he's properly annoyed */
-.talk__steam { position: absolute; width: 14%; height: 18%; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.talk__steam { position: absolute; width: 20%; height: 26%; pointer-events: none; opacity: 0; transition: opacity .4s; }
 .talk__steam--l { left: 14%; top: 22%; }
 .talk__steam--r { right: 0; top: 18%; }
 .talk__steam i { position: absolute; left: 20%; bottom: 0; width: 64%; aspect-ratio: 1; border-radius: 50%; background: rgba(242, 239, 233, .9); filter: blur(7px); opacity: 0; }

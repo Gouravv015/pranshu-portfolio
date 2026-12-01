@@ -25,8 +25,10 @@ if (!reduce && window.Lenis) {
 function goTo(hash) {
   const el = hash === '#top' ? null : document.querySelector(hash);
   if (hash !== '#top' && !el) return false;
-  if (lenis) lenis.scrollTo(el || 0, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY : 0 });
+  // sections may be held in place (sticky), so aim for where they sit in the page's flow
+  const top = !el ? 0 : el.parentElement?.tagName === 'MAIN' ? flowTop(el) : el.getBoundingClientRect().top + scrollY;
+  if (lenis) lenis.scrollTo(top, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  else scrollTo({ top });
   if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
   return true;
 }
@@ -474,10 +476,33 @@ if (!reduce) {
   });
 }
 
+/* ================= Stacked sections: one passes, then the next arrives =================
+   Each section is sticky with a negative top equal to how much taller than the screen it is, so it scrolls
+   normally until its end reaches the bottom of the screen and then holds still. The next section slides up
+   over it, and while that happens the held one shrinks back and darkens. (CSS sticky rather than GSAP pins:
+   the Work section already pins its ring inside, and pins can't nest.) */
+const sections = [...document.querySelectorAll('main > section')];
+// where a section sits in the page's flow, ignoring any sticky offset it has right now
+const flowTop = (el) => { let y = el.parentElement.offsetTop; for (const s of el.parentElement.children) { if (s === el) break; y += s.offsetHeight; } return y; };
+if (!reduce) {
+  root.classList.add('is-stacked');
+  const setStick = () => sections.forEach((s) => s.style.setProperty('--stick', `${Math.min(0, innerHeight - s.offsetHeight)}px`));
+  setStick();
+  // measure with sections in normal flow, so no trigger is measured while its section is being held
+  ScrollTrigger.addEventListener('refreshInit', () => root.classList.remove('is-stacked'));
+  ScrollTrigger.addEventListener('refresh', () => { setStick(); root.classList.add('is-stacked'); });
+  sections.slice(0, -1).forEach((sec, i) => {
+    gsap.fromTo(sec, { scale: 1, '--dim': 0 }, {
+      scale: 0.9, '--dim': 0.7, ease: 'none', immediateRender: false,
+      scrollTrigger: { trigger: sections[i + 1], start: 'top bottom', end: 'top top', scrub: true },
+    });
+  });
+}
+
 /* ================= Section tracking (drives the ambient sound's mood) ================= */
 let anchors = [];
 const measureScenes = () => {
-  anchors = [...document.querySelectorAll('[data-scene]')].map((el) => ({ at: el.getBoundingClientRect().top + scrollY - innerHeight * 0.45, i: +el.dataset.scene }));
+  anchors = [...document.querySelectorAll('[data-scene]')].map((el) => ({ at: flowTop(el) - innerHeight * 0.45, i: +el.dataset.scene }));
 };
 ScrollTrigger.addEventListener('refresh', measureScenes);
 measureScenes();
@@ -676,8 +701,8 @@ if (me && !reduce) {
     pct.textContent = `${patience}%`;
     count.textContent = pulls;
     hud.classList.toggle('is-out', patience === 0);
-    // calm above 70% patience, then crosser all the way down to zero
-    puller?.setAnger(Math.max(0, (70 - patience) / 70) ** 0.9);
+    // calm above 85% patience, then crosser all the way down to zero
+    puller?.setAnger(Math.max(0, (85 - patience) / 85) ** 0.8);
   };
   const speak = (text, mad = false) => {
     say.textContent = text;
@@ -689,7 +714,7 @@ if (me && !reduce) {
   setInterval(() => { if (patience < 100 && !me.querySelector('.is-grabbing')) { patience = Math.min(100, patience + 2); paint(); } }, 1200);
   ScrollTrigger.create({
     trigger: '.talk', start: 'top bottom', once: true,
-    onEnter: () => import('./character.js?v=5').then(({ createPuller }) => {
+    onEnter: () => import('./character.js?v=6').then(({ createPuller }) => {
       puller = createPuller({
         box: me, img: me.querySelector('.talk__img'), canvas: me.querySelector('.talk__gl'), hit: me.querySelector('.talk__hit'),
         onPull: (part) => {
@@ -709,7 +734,7 @@ if (me && !reduce) {
           const l = POKE[part] || POKE.face;
           speak(patience < 35 ? MAD[pokes % MAD.length] : l[pokes % l.length], patience < 35);
         },
-        onAnger: (a) => me.classList.toggle('is-fuming', a > 0.55),
+        onAnger: (a) => me.classList.toggle('is-fuming', a > 0.4),
       });
       if (puller) {
         contactSec.classList.add('has-puller'); paint();
