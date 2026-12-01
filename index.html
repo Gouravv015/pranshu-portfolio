@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=120">
+<link rel="stylesheet" href="styles.css?v=121">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="main.js?v=120"></script>
+<script type="module" src="main.js?v=121"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -197,22 +197,30 @@
 
   <!-- ============ CONTACT ============ -->
   <section class="contact" id="contact" data-scene="5" aria-labelledby="contact-title">
+    <div class="contact__grid">
+      <div class="contact__info">
+        <p class="contact__lead" data-reveal>A project, a role, or a question? <em>Write to me.</em></p>
+        <div class="mailbox" data-reveal>
+          <span class="mailbox__k label">Email</span>
+          <a class="contact__mail" href="mailto:ipranshukumar26@gmail.com" data-cursor="Write">ipranshukumar26@gmail.com</a>
+          <div class="mailbox__actions">
+            <button type="button" class="btn btn--solid mailbox__copy" data-copy="ipranshukumar26@gmail.com"><span class="mailbox__copy-t">Copy email</span></button>
+            <a class="btn" href="mailto:ipranshukumar26@gmail.com">Write an email <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <ul class="tiles" data-reveal><li><a class="tile" href="https://www.linkedin.com/in/pranshu-kumar-iitm" target="_blank" rel="noopener"><span class="tile__name">LinkedIn</span><span class="tile__handle">pranshu-kumar-iitm</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://github.com/Pranshu936" target="_blank" rel="noopener"><span class="tile__name">GitHub</span><span class="tile__handle">Pranshu936</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://leetcode.com/itz_pranshukumar" target="_blank" rel="noopener"><span class="tile__name">LeetCode</span><span class="tile__handle">itz_pranshukumar</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://www.codechef.com/users/holy_sky_93" target="_blank" rel="noopener"><span class="tile__name">CodeChef</span><span class="tile__handle">holy_sky_93</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://codeforces.com/profile/ipranshukumar26" target="_blank" rel="noopener"><span class="tile__name">Codeforces</span><span class="tile__handle">ipranshukumar26</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="assets/Pranshu-Kumar-Resume.pdf" target="_blank" rel="noopener"><span class="tile__name">Résumé</span><span class="tile__handle">PDF · 1 page</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li></ul>
+        <p class="contact__where label">Vadodara, IN · <span class="clock">--:--</span> IST</p>
+      </div>
+      <div class="contact__stage">
     <h2 id="contact-title" class="talk"><span class="sr-only">Get in touch</span><span class="talk__me" aria-hidden="true"><img class="talk__img" src="assets/pranshu-character.webp" alt="" width="773" height="990" loading="lazy" decoding="async"><canvas class="talk__gl"></canvas><span class="talk__hit" data-cursor="Pull"></span><span class="talk__say"></span><span class="talk__steam talk__steam--l"><i></i><i></i><i></i></span><span class="talk__steam talk__steam--r"><i></i><i></i><i></i></span></span></h2>
-    <!-- The toy: pull him around; his patience runs out -->
-    <div class="pull" aria-hidden="true">
-      <span class="pull__hint label">Go on, pull his hair, nose, cheeks.</span>
-      <span class="pull__meter"><span class="pull__k">Patience</span><span class="pull__bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="pull__pct">100%</b></span>
-      <span class="pull__n label">Pulls, by you <b>0</b></span>
+        <!-- The toy: pull him around; his patience runs out -->
+        <div class="pull" aria-hidden="true">
+          <span class="pull__hint label">Go on, pull his hair, nose, cheeks.</span>
+          <span class="pull__meter"><span class="pull__k">Patience</span><span class="pull__bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="pull__pct">100%</b></span>
+          <span class="pull__n label">Pulls, by you <b>0</b></span>
+        </div>
+      </div>
     </div>
-    <a class="contact__mail" href="mailto:ipranshukumar26@gmail.com" data-cursor="Write">ipranshukumar26@gmail.com</a>
-    <ul class="contact__links" data-reveal>
-      <li><a class="btn" href="https://www.linkedin.com/in/pranshu-kumar-iitm" target="_blank" rel="noopener"><span data-t="LinkedIn">LinkedIn</span><span aria-hidden="true">↗</span></a></li>
-      <li><a class="btn" href="https://github.com/Pranshu936" target="_blank" rel="noopener"><span data-t="GitHub">GitHub</span><span aria-hidden="true">↗</span></a></li>
-      <li><a class="btn" href="https://leetcode.com/itz_pranshukumar" target="_blank" rel="noopener"><span data-t="LeetCode">LeetCode</span><span aria-hidden="true">↗</span></a></li>
-      <li><a class="btn" href="https://www.codechef.com/users/holy_sky_93" target="_blank" rel="noopener"><span data-t="CodeChef">CodeChef</span><span aria-hidden="true">↗</span></a></li>
-      <li><a class="btn" href="https://codeforces.com/profile/ipranshukumar26" target="_blank" rel="noopener"><span data-t="Codeforces">Codeforces</span><span aria-hidden="true">↗</span></a></li>
-      <li><a class="btn" href="assets/Pranshu-Kumar-Resume.pdf" target="_blank" rel="noopener"><span data-t="Résumé">Résumé</span><span aria-hidden="true">↗</span></a></li>
-    </ul>
     <footer class="foot label"><span>© 2026 Pranshu Kumar · Vadodara, IN</span><a href="#top">Back to top ↑</a></footer>
   </section>
 </main>

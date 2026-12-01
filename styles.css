@@ -466,8 +466,36 @@ main { position: relative; z-index: 1; }
 
 /* ---------- Contact ---------- */
 .contact { position: relative; display: grid; padding: var(--sec-y) 0 0; overflow: hidden; }
+/* two columns: how to reach him on the left, the character on a stage on the right */
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7); align-items: stretch; padding: 0 var(--gut) var(--sec-y); }
+.contact__info { display: flex; flex-direction: column; gap: var(--s-6); }
+.contact__lead { font: 400 clamp(40px, 5vw, 92px)/.92 var(--display); text-transform: uppercase; letter-spacing: 0; max-width: 12ch; }
+.contact__lead em { font-style: normal; color: var(--blue); }
+/* the email, as a card with two actions */
+.mailbox { display: grid; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.mailbox__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+/* links as tiles: name, handle, arrow */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.tile { position: relative; display: grid; gap: var(--s-2); min-height: 108px; padding: var(--s-4); border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; isolation: isolate; transition: color .35s, box-shadow .35s; }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blue); transform: translateY(101%); transition: transform .55s var(--ease); }
+.tile:hover::before, .tile:focus-visible::before { transform: none; }
+.tile:hover, .tile:focus-visible { box-shadow: inset 0 0 0 1px var(--blue); color: #fff; }
+.tile__name { align-self: end; font: 400 clamp(22px, 1.9vw, 32px)/1 var(--display); text-transform: uppercase; }
+.tile__handle { font: 400 11px/1.2 var(--mono); letter-spacing: .03em; color: var(--fg-3); overflow-wrap: anywhere; transition: color .35s; }
+.tile:hover .tile__handle, .tile:focus-visible .tile__handle { color: rgba(255, 255, 255, .8); }
+.tile__arrow { position: absolute; top: var(--s-3); right: var(--s-4); font-size: 18px; transition: transform .5s var(--ease); }
+.tile:hover .tile__arrow, .tile:focus-visible .tile__arrow { transform: translate(3px, -3px); }
+.contact__where { margin-top: auto; }
+/* the stage the character stands on: dotted, with a blue glow at his feet */
+.contact__stage { position: relative; display: flex; flex-direction: column; justify-content: flex-end; border-radius: var(--r-lg); overflow: hidden; isolation: isolate;
+  background: radial-gradient(90% 55% at 50% 105%, rgba(82, 39, 255, .45), transparent 65%), radial-gradient(circle at 1px 1px, rgba(242, 239, 233, .07) 1px, transparent 0) 0 0 / 22px 22px, var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 900px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 /* Contact centrepiece: Pranshu as a character you can pull around (the heading text is for screen readers) */
-.talk { --h: clamp(380px, 66vh, 700px); position: relative; isolation: isolate; height: var(--h); margin: var(--s-5) 0 var(--s-6); }
+.talk { --h: clamp(380px, 62vh, 640px); position: relative; isolation: isolate; height: var(--h); margin: var(--s-6) 0 0; }
 .talk__me { position: absolute; left: 0; right: 0; bottom: 0; margin-inline: auto; height: var(--h); width: calc(var(--h) * 773 / 990); pointer-events: none; user-select: none; } /* centred by auto margins: GSAP owns transform */
 .talk__img { display: block; width: 100%; height: 100%; max-width: none; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
 /* the jelly canvas reaches 30% past the picture on every side so a stretched nose isn't clipped; the picture's
@@ -489,15 +517,15 @@ main { position: relative; z-index: 1; }
 .talk__me.is-fuming .talk__steam i:nth-child(3) { animation-delay: .74s; }
 @keyframes steam { 0% { opacity: 0; transform: translateY(0) scale(.5); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-160%) scale(1.6); } }
 /* his reaction: a tag that pops beside his head */
-.talk__say { position: absolute; left: 80%; top: 6%; padding: .35em .6em; border-radius: var(--r-sm); background: var(--blue); color: #fff; font: 400 clamp(16px, 1.9vw, 30px)/1 var(--display); text-transform: uppercase; white-space: nowrap; letter-spacing: .01em; rotate: -6deg; opacity: 0; scale: .6; transform-origin: 0 100%; transition: opacity .25s, scale .45s cubic-bezier(.34, 1.56, .64, 1); }
+.talk__say { position: absolute; left: 62%; top: 4%; padding: .35em .6em; border-radius: var(--r-sm); background: var(--blue); color: #fff; font: 400 clamp(16px, 1.9vw, 30px)/1 var(--display); text-transform: uppercase; white-space: nowrap; letter-spacing: .01em; rotate: -6deg; opacity: 0; scale: .6; transform-origin: 0 100%; transition: opacity .25s, scale .45s cubic-bezier(.34, 1.56, .64, 1); }
 .talk__say.is-on { opacity: 1; scale: 1; }
 .talk__say.is-mad { background: var(--fg); color: var(--blue); font-size: clamp(22px, 2.6vw, 40px); }
 .contact > * { min-width: 0; }
 @media (max-width: 600px) {
-  .talk { --h: min(118vw, 520px); }
+  .talk { --h: min(100vw, 460px); }
   .talk__say { left: auto; right: 64%; top: 2%; transform-origin: 100% 100%; rotate: 6deg; font-size: 15px; }
 }
-.pull { display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-3) var(--s-5); margin: 0 var(--gut) var(--s-7); }
+.pull { display: none; position: relative; z-index: 3; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-3) var(--s-5); padding: var(--s-4) var(--s-5) var(--s-5); border-top: 1px solid var(--line); background: rgba(14, 14, 14, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .pull__meter { display: inline-flex; align-items: center; gap: var(--s-3); height: var(--ctl-h); padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: 500 var(--t-ui)/1 var(--sans); }
 .pull__bar { display: inline-flex; gap: 3px; }
 .pull__bar i { width: 12px; height: 14px; border-radius: 3px; background: var(--blue); transition: background .3s, opacity .3s; }
@@ -506,10 +534,9 @@ main { position: relative; z-index: 1; }
 .pull__n b { color: var(--fg); font-weight: 500; }
 .pull.is-out .pull__pct { color: var(--blue); }
 @media (max-width: 600px) { .pull__hint { width: 100%; text-align: center; } .pull__bar i { width: 8px; } }
-.contact__mail { justify-self: center; max-width: calc(100% - 2 * var(--gut)); font: 300 clamp(22px, 3.4vw, 56px)/1.1 var(--sans); letter-spacing: -.02em; overflow-wrap: anywhere; position: relative; }
+.contact__mail { justify-self: start; max-width: 100%; font: 300 clamp(22px, 2.6vw, 44px)/1.1 var(--sans); letter-spacing: -.02em; overflow-wrap: anywhere; position: relative; }
 .contact__mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: right; transition: transform .7s var(--ease); }
 .contact__mail:hover::after, .contact__mail:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.contact__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin: var(--s-7) var(--gut) var(--sec-y); }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-5); padding: var(--s-5) var(--gut); border-top: 1px solid var(--line); }
 .foot a { display: inline-block; }
 .foot a:hover { color: var(--fg); }

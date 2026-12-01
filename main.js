@@ -36,9 +36,9 @@ document.addEventListener('click', (e) => {
 });
 
 /* ================= Clock ================= */
-const clock = document.querySelector('.clock');
+const clocks = document.querySelectorAll('.clock');
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
-const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+const tickClock = () => { const t = fmt.format(new Date()); clocks.forEach((c) => { c.textContent = t; }); };
 tickClock(); setInterval(tickClock, 15000);
 
 /* ================= Cursor ================= */
@@ -551,6 +551,14 @@ if (fine && !reduce) {
     card.addEventListener('pointerleave', leave);
   });
 }
+
+/* ================= Contact: copy the email ================= */
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  const t = b.querySelector('.mailbox__copy-t');
+  try { await navigator.clipboard.writeText(b.dataset.copy); t.textContent = 'Copied ✓'; }
+  catch { location.href = `mailto:${b.dataset.copy}`; return; }
+  clearTimeout(b._t); b._t = setTimeout(() => { t.textContent = 'Copy email'; }, 1800);
+}));
 
 /* ================= Toolbox physics (matter.js, loaded on approach) ================= */
 const box = document.querySelector('.play__box');
