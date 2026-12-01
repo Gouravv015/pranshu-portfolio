@@ -25,9 +25,8 @@ if (!reduce && window.Lenis) {
 function goTo(hash) {
   const el = hash === '#top' ? null : document.querySelector(hash);
   if (hash !== '#top' && !el) return false;
-  const top = !el ? 0 : el.parentElement?.tagName === 'MAIN' ? flowTop(el) : el.getBoundingClientRect().top + scrollY;
-  if (lenis) lenis.scrollTo(top, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else scrollTo({ top });
+  if (lenis) lenis.scrollTo(el || 0, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  else scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY : 0 });
   if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
   return true;
 }
@@ -468,20 +467,12 @@ if (!reduce) {
     gsap.to(c, { v: end, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => { el.textContent = c.v.toFixed(dec) + suffix; } });
   });
 
-  // Experience: the light panel wipes open from a rounded inset to full bleed as it arrives.
-  gsap.fromTo('.exp', { clipPath: 'inset(9% 5% 0% 5% round 40px)' }, {
-    clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
-    scrollTrigger: { trigger: '.exp', start: 'top bottom', end: 'top 25%', scrub: 1 },
-  });
 }
-
-// where a section sits in the page's flow
-const flowTop = (el) => { let y = el.parentElement.offsetTop; for (const s of el.parentElement.children) { if (s === el) break; y += s.offsetHeight; } return y; };
 
 /* ================= Section tracking (drives the ambient sound's mood) ================= */
 let anchors = [];
 const measureScenes = () => {
-  anchors = [...document.querySelectorAll('[data-scene]')].map((el) => ({ at: flowTop(el) - innerHeight * 0.45, i: +el.dataset.scene }));
+  anchors = [...document.querySelectorAll('[data-scene]')].map((el) => ({ at: el.getBoundingClientRect().top + scrollY - innerHeight * 0.45, i: +el.dataset.scene }));
 };
 ScrollTrigger.addEventListener('refresh', measureScenes);
 measureScenes();
