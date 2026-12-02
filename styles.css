@@ -490,6 +490,26 @@ main { position: relative; z-index: 1; }
 /* the email, as a card with two actions */
 .mailbox { display: grid; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .mailbox__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+/* Message popup */
+.msg { width: min(440px, calc(100% - 32px)); margin: auto; padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-2), 0 40px 80px -20px rgba(0, 0, 0, .8); }
+.msg[open] { animation: msg-in .45s var(--ease); }
+.msg::backdrop { background: rgba(14, 14, 14, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@keyframes msg-in { from { opacity: 0; transform: translateY(16px) scale(.94); } }
+.msg__form { display: grid; gap: var(--s-4); padding: var(--s-6); }
+.msg__head { display: flex; align-items: center; justify-content: space-between; }
+.msg__title { font: 600 22px/1.1 var(--sans); letter-spacing: -.02em; }
+.msg__x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .06); color: var(--fg); font-size: 20px; line-height: 1; cursor: pointer; }
+.msg__x:hover, .msg__x:focus-visible { background: rgba(255, 255, 255, .14); }
+.msg__f { display: grid; gap: var(--s-2); }
+.msg__f input, .msg__f textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--bg); color: var(--fg); font: 400 15px/1.4 var(--sans); resize: vertical; }
+.msg__f input:focus, .msg__f textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.msg__hp { position: absolute; left: -9999px; }
+.msg__status { min-height: 1.2em; font: 400 14px/1.4 var(--sans); color: var(--fg-2); }
+.msg__status a { color: var(--fg); text-decoration: underline; }
+.msg__status.is-ok { color: #3dff8a; }
+.msg__send { justify-self: start; }
+.msg__send[disabled] { opacity: .6; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .msg[open] { animation: none; } }
 /* links as tiles: name, handle, arrow */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
 .tile { position: relative; display: grid; gap: var(--s-2); min-height: 108px; padding: var(--s-4); border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; isolation: isolate; transition: color .35s, box-shadow .35s; }

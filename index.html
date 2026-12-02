@@ -19,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=130">
+<link rel="stylesheet" href="styles.css?v=131">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="main.js?v=130"></script>
+<script type="module" src="main.js?v=131"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -197,6 +197,18 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
+  <!-- Message popup: sends through FormSubmit to his inbox; falls back to the visitor's email app. -->
+  <dialog class="msg" aria-labelledby="msg-title" data-lenis-prevent>
+    <form class="msg__form" novalidate>
+      <div class="msg__head"><h3 id="msg-title" class="msg__title">Send a message</h3><button type="button" class="msg__x" aria-label="Close">×</button></div>
+      <label class="msg__f"><span class="label">Your name</span><input name="name" required autocomplete="name" maxlength="80"></label>
+      <label class="msg__f"><span class="label">Your email</span><input type="email" name="email" required autocomplete="email" maxlength="120"></label>
+      <label class="msg__f"><span class="label">Message</span><textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+      <input class="msg__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg__status" role="status" aria-live="polite"></p>
+      <button class="btn btn--solid msg__send" type="submit">Send <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
   <section class="contact" id="contact" data-scene="5" aria-labelledby="contact-title">
     <div class="contact__grid">
       <div class="contact__info">
@@ -206,7 +218,7 @@
           <a class="contact__mail" href="mailto:ipranshukumar26@gmail.com" data-cursor="Write">ipranshukumar26@gmail.com</a>
           <div class="mailbox__actions">
             <button type="button" class="btn btn--solid mailbox__copy" data-copy="ipranshukumar26@gmail.com"><span class="mailbox__copy-t">Copy email</span></button>
-            <a class="btn" href="mailto:ipranshukumar26@gmail.com">Write an email <span aria-hidden="true">↗</span></a>
+            <button type="button" class="btn msg__open" aria-haspopup="dialog">Send a message <span aria-hidden="true">↗</span></button>
           </div>
         </div>
         <ul class="tiles" data-reveal><li><a class="tile" href="https://www.linkedin.com/in/pranshu-kumar-iitm" target="_blank" rel="noopener"><span class="tile__name">LinkedIn</span><span class="tile__handle">pranshu-kumar-iitm</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://github.com/Pranshu936" target="_blank" rel="noopener"><span class="tile__name">GitHub</span><span class="tile__handle">Pranshu936</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://leetcode.com/itz_pranshukumar" target="_blank" rel="noopener"><span class="tile__name">LeetCode</span><span class="tile__handle">itz_pranshukumar</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://www.codechef.com/users/holy_sky_93" target="_blank" rel="noopener"><span class="tile__name">CodeChef</span><span class="tile__handle">holy_sky_93</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="https://codeforces.com/profile/ipranshukumar26" target="_blank" rel="noopener"><span class="tile__name">Codeforces</span><span class="tile__handle">ipranshukumar26</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li><li><a class="tile" href="assets/Pranshu-Kumar-Resume.pdf" target="_blank" rel="noopener"><span class="tile__name">Résumé</span><span class="tile__handle">PDF · 1 page</span><span class="tile__arrow" aria-hidden="true">↗</span></a></li></ul>

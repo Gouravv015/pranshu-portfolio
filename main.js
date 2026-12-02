@@ -563,6 +563,39 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
   clearTimeout(b._t); b._t = setTimeout(() => { t.textContent = 'Copy email'; }, 1800);
 }));
 
+/* ================= Contact: message popup ================= */
+// Sends through FormSubmit (no backend needed on GitHub Pages). If that fails, offer the visitor's email app instead.
+{
+  const TO = 'ipranshukumar26@gmail.com';
+  const dlg = document.querySelector('.msg'), form = dlg.querySelector('form'), status = dlg.querySelector('.msg__status'), send = dlg.querySelector('.msg__send');
+  const close = () => dlg.close();
+  document.querySelector('.msg__open').addEventListener('click', () => { status.textContent = ''; status.className = 'msg__status'; dlg.showModal(); lenis?.stop(); });
+  dlg.addEventListener('close', () => lenis?.start());
+  dlg.querySelector('.msg__x').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); }); // click on the backdrop
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = Object.fromEntries(new FormData(form));
+    if (d._honey) return close(); // a bot filled the hidden field
+    const mailto = `mailto:${TO}?subject=${encodeURIComponent('Hello from ' + d.name)}&body=${encodeURIComponent(`${d.message}\n\n${d.name} (${d.email})`)}`;
+    send.disabled = true; status.className = 'msg__status'; status.textContent = 'Sending…';
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: d.name, email: d.email, message: d.message, _replyto: d.email, _subject: `Portfolio message from ${d.name}`, _template: 'table', _captcha: 'false' }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      status.classList.add('is-ok'); status.textContent = 'Sent. Thanks, I will get back to you soon.';
+      form.reset(); setTimeout(close, 2200);
+    } catch {
+      status.innerHTML = '';
+      status.append("Couldn't send it from here. ", Object.assign(document.createElement('a'), { href: mailto, textContent: 'Open it in your email app' }), ' instead.');
+    } finally { send.disabled = false; }
+  });
+}
+
 /* ================= Toolbox physics (matter.js, loaded on approach) ================= */
 const box = document.querySelector('.play__box');
 // Legend: pointing at (or tapping) a group lights up just those pills in the pile.
