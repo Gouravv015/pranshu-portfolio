@@ -60,7 +60,7 @@ if (fine && !reduce) {
   document.addEventListener('pointerenter', () => gsap.to(cursor, { opacity: 1, duration: 0.2 }));
 } else cursor.remove();
 
-/* ================= Hero: kinetic name + typed intro ================= */
+/* ================= Hero: kinetic name ================= */
 // Size PRANSHU so it spans the hero edge to edge.
 function fitHero() {
   const row = document.querySelector('.hn');
@@ -85,26 +85,6 @@ document.querySelectorAll('.hn').forEach((row) => {
   heroChars.push(...chars);
 });
 
-// Typed intro: real things from his résumé, in his voice.
-const LINES = ['I build MCP servers.', 'I make models read the manual.', 'I connect AI agents to real systems.', 'I study two degrees at once.', 'I help juniors get placed.'];
-const typed = document.querySelector('.typed');
-function startTyping() {
-  if (reduce) return;
-  let li = 0, ci = LINES[0].length, deleting = true;
-  const step = () => {
-    const line = LINES[li];
-    if (deleting) {
-      ci--;
-      if (ci <= 0) { deleting = false; li = (li + 1) % LINES.length; }
-    } else {
-      ci++;
-      if (ci >= LINES[li].length) { deleting = true; typed.textContent = LINES[li]; return setTimeout(step, 2200); }
-    }
-    typed.textContent = (deleting ? line : LINES[li]).slice(0, Math.max(0, ci));
-    setTimeout(step, deleting ? 28 : 55 + Math.random() * 50);
-  };
-  setTimeout(step, 1800);
-}
 
 /* ================= Preloader ================= */
 const pre = document.querySelector('.pre');
@@ -159,10 +139,8 @@ function enterPortfolio() {
   gsap.timeline()
     // PRANSHU rises letter by letter from below its baseline
     .from(heroChars, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: 0.06, onComplete: () => row.classList.remove('is-masked') }, 0)
-    .from('.hero__type, .hero__cta > *', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.6)
-    .add(startTyping, 1.4)
-    .from('.nav > *', { yPercent: -120, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.06 }, 0.5)
-    .from('.hero__ui > *', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }, 0.7);
+    .from('.hero__cta > *', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.6)
+    .from('.nav > *', { yPercent: -120, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.06 }, 0.5);
 }
 
 /* ================= Choose your experience: the website, or the PK-1100 laptop ================= */
@@ -424,7 +402,6 @@ function splitWords(el) {
 if (!reduce) {
   // Hero: the name drifts left and the bottom details fade as you leave.
   gsap.to('.hn', { xPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-  gsap.to('.hero__ui', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '35% top', scrub: 1 } });
 
   // Headings rise word by word from behind their own edge, then the section's supporting copy follows.
   document.querySelectorAll('[data-split]').forEach((h) => {
@@ -569,8 +546,6 @@ if (fine && !reduce) {
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; // 0..1
       if (!inside) {
         inside = true; card.classList.add('is-hover');
-        const t = num.textContent; let k = 0;
-        const flick = setInterval(() => { num.textContent = String((Math.random() * 99) | 0).padStart(2, '0'); if (++k > 6) { clearInterval(flick); num.textContent = t; } }, 45);
       }
       face.style.setProperty('--mx', `${px * 100}%`); face.style.setProperty('--my', `${py * 100}%`);
       rx((0.5 - py) * 14); ry((px - 0.5) * 18); s(1.035); hv(1);
@@ -803,7 +778,7 @@ if (fine && !reduce) {
     });
     el.addEventListener('pointerleave', () => gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)', overwrite: true }));
   });
-  // Hero depth: the typed line and buttons drift slightly against the cursor.
+  // Hero depth: the buttons drift slightly against the cursor.
   const heroEl = document.querySelector('.hero');
   const px = gsap.quickTo('.hero__row', 'x', { duration: 1, ease: 'power3' }), py = gsap.quickTo('.hero__row', 'y', { duration: 1, ease: 'power3' });
   heroEl.addEventListener('pointermove', (e) => {
