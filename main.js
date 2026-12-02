@@ -581,10 +581,12 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
     const mailto = `mailto:${TO}?subject=${encodeURIComponent('Hello from ' + d.name)}&body=${encodeURIComponent(`${d.message}\n\n${d.name} (${d.email})`)}`;
     send.disabled = true; status.className = 'msg__status'; status.textContent = 'Sending…';
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: d.name, email: d.email, message: d.message, _replyto: d.email, _subject: `Portfolio message from ${d.name}`, _template: 'table', _captcha: 'false' }),
-      });
+      // Plain form data (not JSON) is a "simple" request: no CORS preflight round trip before the send.
+      const body = new FormData();
+      Object.entries({ name: d.name, email: d.email, message: d.message, _replyto: d.email, _subject: `Portfolio message from ${d.name}`, _template: 'table', _captcha: 'false' }).forEach(([k, v]) => body.append(k, v));
+      const slow = setTimeout(() => { status.textContent = 'Still sending, the mail server is a bit slow…'; }, 3000);
+      const r = await fetch(`https://formsubmit.co/ajax/${TO}`, { method: 'POST', headers: { Accept: 'application/json' }, body, signal: AbortSignal.timeout(15000) })
+        .finally(() => clearTimeout(slow));
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       status.classList.add('is-ok'); status.textContent = 'Sent. Thanks, I will get back to you soon.';
