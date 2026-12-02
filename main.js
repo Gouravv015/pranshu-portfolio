@@ -54,7 +54,7 @@ if (fine && !reduce) {
     label.textContent = lab ? lab.dataset.cursor : '';
     cursor.classList.toggle('has-label', !!lab);
     cursor.classList.toggle('is-link', !lab && !!link);
-    cursor.classList.toggle('is-text', !lab && !link && !!e.target.closest('.h2, .about__lede, .about__big, .hn, .talk, .xp__what h3'));
+    cursor.classList.toggle('is-text', !lab && !link && !!e.target.closest('.h2, .about__lede, .hn, .talk, .xp__what h3'));
   });
   document.addEventListener('pointerleave', () => gsap.to(cursor, { opacity: 0, duration: 0.2 }));
   document.addEventListener('pointerenter', () => gsap.to(cursor, { opacity: 1, duration: 0.2 }));
@@ -443,9 +443,11 @@ if (!reduce) {
     gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: 1 } });
   });
 
-  // About: the two halves of the greeting slide in from their sides; the tapes drop onto the page.
-  gsap.from('.about__big--a', { xPercent: -30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.about__intro', start: 'top 75%', once: true } });
-  gsap.from('.about__big--b', { xPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.about__intro', start: 'top 55%', once: true } });
+  // About: the tapes inside the paragraph stay hidden until you read down to them, then pop in and stick.
+  document.querySelectorAll('.about__lede .split .tape').forEach((t, i) => {
+    gsap.from(t, { scale: 0, rotate: i % 2 ? 18 : -18, opacity: 0, duration: 0.7, ease: 'back.out(2.2)', scrollTrigger: { trigger: t, start: 'top 62%', toggleActions: 'play none none reverse' } });
+  });
+  // The "lately" stickers drop onto the page.
   gsap.from('.about__stack .tape', { y: -90, rotate: (i) => (i % 2 ? 24 : -24), opacity: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.16, scrollTrigger: { trigger: '.about__stack', start: 'top 80%', once: true } });
 
   document.querySelectorAll('[data-count]').forEach((el) => {
