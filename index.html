@@ -19,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=126">
+<link rel="stylesheet" href="styles.css?v=128">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="main.js?v=121"></script>
+<script type="module" src="main.js?v=124"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -125,14 +125,24 @@
   <!-- ============ ABOUT: one sentence, lit up as you read it ============ -->
   <section class="about" id="about" data-scene="1" aria-labelledby="about-title">
     <h2 id="about-title" class="sr-only">About</h2>
-    <p class="about__text" data-read>I build the plumbing between <em>AI models</em> and the real world: the auth flow, the retrieval step, the check that stops a bad deploy.</p>
-    <div class="about__foot">
+    <div class="about__intro">
+      <p class="about__big about__big--a" aria-hidden="true">Hey, I'm</p>
       <!-- Drop a photo at assets/pranshu.webp and it replaces the placeholder automatically. -->
-      <figure class="portrait" data-reveal>
+      <figure class="portrait portrait--big" data-reveal>
         <span class="portrait__ph label" aria-hidden="true">Photo<br>coming soon</span>
         <img src="assets/pranshu.webp" alt="Portrait of Pranshu Kumar" loading="lazy" width="800" height="1000" onerror="this.remove()">
+        <span class="tape portrait__tape">Vadodara, IN</span>
       </figure>
-      <p class="about__note" data-reveal>Two degrees run in parallel: computer science at Parul University and data science at IIT Madras. Between them sit internships, placement drives and a lot of late nights with documentation.</p>
+      <p class="about__big about__big--b" aria-hidden="true">Pranshu<em>.</em></p>
+    </div>
+    <p class="about__lede" data-read><span>👋</span> Hi, I'm a software engineer studying computer science at <span class="tape">Parul University</span> and data science at <span class="tape">IIT Madras</span>, both at once. I build the plumbing between <em>AI models</em> and the real world: the auth flow, the retrieval step, the check that stops a bad deploy.</p>
+    <div class="about__stack">
+      <p class="label">Lately, mostly</p>
+      <span class="tape tape--lg">MCP servers</span>
+      <span class="tape tape--lg">RAG pipelines</span>
+      <span class="tape tape--lg">Full-stack apps</span>
+    </div>
+    <div class="about__foot">
       <dl class="figures">
         <div data-reveal><dt class="label">B.Tech CGPA</dt><dd data-count="8.54" data-dec="2">8.54</dd></div>
         <div data-reveal><dt class="label">IIT Madras CGPA</dt><dd data-count="7.04" data-dec="2">7.04</dd></div>

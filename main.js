@@ -54,7 +54,7 @@ if (fine && !reduce) {
     label.textContent = lab ? lab.dataset.cursor : '';
     cursor.classList.toggle('has-label', !!lab);
     cursor.classList.toggle('is-link', !lab && !!link);
-    cursor.classList.toggle('is-text', !lab && !link && !!e.target.closest('.h2, .about__text, .hn, .talk, .xp__what h3'));
+    cursor.classList.toggle('is-text', !lab && !link && !!e.target.closest('.h2, .about__lede, .about__big, .hn, .talk, .xp__what h3'));
   });
   document.addEventListener('pointerleave', () => gsap.to(cursor, { opacity: 0, duration: 0.2 }));
   document.addEventListener('pointerenter', () => gsap.to(cursor, { opacity: 1, duration: 0.2 }));
@@ -443,6 +443,11 @@ if (!reduce) {
     gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: 1 } });
   });
 
+  // About: the two halves of the greeting slide in from their sides; the tapes drop onto the page.
+  gsap.from('.about__big--a', { xPercent: -30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.about__intro', start: 'top 75%', once: true } });
+  gsap.from('.about__big--b', { xPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.about__intro', start: 'top 55%', once: true } });
+  gsap.from('.about__stack .tape', { y: -90, rotate: (i) => (i % 2 ? 24 : -24), opacity: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.16, scrollTrigger: { trigger: '.about__stack', start: 'top 80%', once: true } });
+
   document.querySelectorAll('[data-count]').forEach((el) => {
     const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suffix = el.dataset.suffix || '', c = { v: 0 };
     el.textContent = (0).toFixed(dec) + suffix;
@@ -759,7 +764,7 @@ if (!reduce) {
   });
   // Big headings lean a little with the scroll speed, then settle.
   if (lenis) {
-    const lean = gsap.quickTo('.h2, .about__text, .xp__what h3', 'skewY', { duration: 0.6, ease: 'power3' });
+    const lean = gsap.quickTo('.h2, .about__lede, .xp__what h3', 'skewY', { duration: 0.6, ease: 'power3' });
     lenis.on('scroll', ({ velocity }) => lean(gsap.utils.clamp(-2.5, 2.5, velocity * 0.06)));
   }
 }
