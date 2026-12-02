@@ -564,7 +564,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
 }));
 
 /* ================= Contact: message popup ================= */
-// Sends through FormSubmit (no backend needed on GitHub Pages). If that fails, offer the visitor's email app instead.
+// Sends through Web3Forms (no backend needed on GitHub Pages). If that fails, offer the visitor's email app instead.
 {
   const TO = 'ipranshukumar26@gmail.com';
   const dlg = document.querySelector('.msg'), form = dlg.querySelector('form'), status = dlg.querySelector('.msg__status'), send = dlg.querySelector('.msg__send');
@@ -583,9 +583,10 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
     try {
       // Plain form data (not JSON) is a "simple" request: no CORS preflight round trip before the send.
       const body = new FormData();
-      Object.entries({ name: d.name, email: d.email, message: d.message, _replyto: d.email, _subject: `Portfolio message from ${d.name}`, _template: 'table', _captcha: 'false' }).forEach(([k, v]) => body.append(k, v));
-      const slow = setTimeout(() => { status.textContent = 'Still sending, the mail server is a bit slow…'; }, 3000);
-      const r = await fetch(`https://formsubmit.co/ajax/${TO}`, { method: 'POST', headers: { Accept: 'application/json' }, body, signal: AbortSignal.timeout(15000) })
+      // The Web3Forms access key only lets this form deliver to his inbox, so it is safe in public code.
+      Object.entries({ access_key: 'fac6ca6c-9f15-4367-8689-21e9793cb5e2', name: d.name, email: d.email, message: d.message, subject: `Portfolio message from ${d.name}`, from_name: 'Pranshu Kumar portfolio' }).forEach(([k, v]) => body.append(k, v));
+      const slow = setTimeout(() => { status.textContent = 'Still sending…'; }, 3000);
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body, signal: AbortSignal.timeout(15000) })
         .finally(() => clearTimeout(slow));
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
