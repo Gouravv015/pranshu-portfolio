@@ -273,6 +273,7 @@ main { position: relative; z-index: 1; }
 /* Tape: a strip of label stuck onto the page */
 .tape { display: inline-block; padding: .14em .5em .1em; background: var(--fg); color: var(--bg); font: 500 .58em/1.15 var(--mono); letter-spacing: .04em; text-transform: uppercase; vertical-align: .18em; rotate: -2deg; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .7); }
 .tape + .tape, .about__lede .tape:nth-of-type(2n) { rotate: 2deg; }
+.about__lede .tape { white-space: nowrap; overflow: hidden; vertical-align: .12em; }
 .about__lede { max-width: 24ch; margin-top: var(--s-6); font: 600 clamp(28px, 3.9vw, 66px)/1.1 var(--sans); letter-spacing: -.03em; }
 .about__stack { display: grid; justify-items: center; gap: var(--s-3); margin: var(--sec-y) 0 var(--s-6); }
 .about__stack .label { margin-bottom: var(--s-2); }

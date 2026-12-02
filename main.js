@@ -443,12 +443,17 @@ if (!reduce) {
     gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: 1 } });
   });
 
-  // About: the tapes inside the paragraph stay hidden until you read down to them, then pop in and stick.
+  // About: the tapes take no room until you read down to them; then they open a gap in the sentence,
+  // the words around them reflow, and the tape pops in and sticks.
+  const pop = (t, i) => ({ scale: 0, rotate: i % 2 ? 18 : -18, opacity: 0, duration: 0.6, ease: 'back.out(2.2)' });
   document.querySelectorAll('.about__lede .split .tape').forEach((t, i) => {
-    gsap.from(t, { scale: 0, rotate: i % 2 ? 18 : -18, opacity: 0, duration: 0.7, ease: 'back.out(2.2)', scrollTrigger: { trigger: t, start: 'top 62%', toggleActions: 'play none none reverse' } });
+    gsap.timeline({ scrollTrigger: { trigger: t, start: 'top 62%', toggleActions: 'play none none reverse' } })
+      .fromTo(t, { width: 0, paddingLeft: 0, paddingRight: 0, marginRight: '-0.3em' }, { width: 'auto', paddingLeft: '0.5em', paddingRight: '0.5em', marginRight: 0, duration: 0.45, ease: 'power3.out' })
+      .from(t, pop(t, i), 0.1);
   });
-  // The "lately" stickers drop onto the page.
-  gsap.from('.about__stack .tape', { y: -90, rotate: (i) => (i % 2 ? 24 : -24), opacity: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.16, scrollTrigger: { trigger: '.about__stack', start: 'top 80%', once: true } });
+  // The "lately" stickers pop in the same way, one after another.
+  gsap.timeline({ scrollTrigger: { trigger: '.about__stack', start: 'top 75%', toggleActions: 'play none none reverse' } })
+    .from('.about__stack .tape', { scale: 0, rotate: (i) => (i % 2 ? 18 : -18), opacity: 0, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.18 });
 
   document.querySelectorAll('[data-count]').forEach((el) => {
     const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suffix = el.dataset.suffix || '', c = { v: 0 };
