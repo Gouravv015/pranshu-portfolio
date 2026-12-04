@@ -244,32 +244,24 @@ main { position: relative; z-index: 1; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; display: grid; align-content: center; gap: var(--stack); min-height: 100svh; padding: var(--s-9) var(--gut) calc(var(--s-9) + var(--s-7)); overflow: hidden; }
-.hero__eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); justify-self: start; height: 40px; padding: 0 var(--s-4); border: 1px solid var(--line-2); border-radius: var(--r-pill); font: 500 var(--t-ui)/1.3 var(--sans); }
-.hero__eyebrow b { width: 7px; height: 7px; border-radius: 50%; background: #3dff8a; box-shadow: 0 0 8px #3dff8a; }
-.hero__eyebrow i { width: 4px; height: 4px; border-radius: 50%; background: var(--fg-2); }
-.hero__now { color: var(--fg-2); }
-@media (max-width: 560px) { .hero__eyebrow i, .hero__now { display: none; } }
 .hero__name { text-transform: uppercase; font-family: var(--display); font-weight: 400; line-height: .8; letter-spacing: 0; }
 .hn { display: block; white-space: nowrap; font-size: var(--fit, clamp(64px, 24vw, 520px)); } /* --fit is set by JS so PRANSHU spans the full width */
 .hn.is-masked { overflow: clip; } /* during the entrance the letters rise from behind this edge */
 .hn .ch { display: inline-block; }
 .hero__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); }
-.hero__type { font: 500 clamp(18px, 1.7vw, 26px)/1.25 var(--sans); letter-spacing: -.01em; min-height: 1.2em; }
-.caret { display: inline-block; width: .08em; height: .9em; margin-left: .08em; vertical-align: -.08em; background: var(--blue); animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-.hero__ui { position: absolute; left: var(--gut); right: var(--gut); bottom: var(--gut); display: flex; justify-content: space-between; align-items: end; gap: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
-.hero__role { font: 400 var(--t-ui)/1.4 var(--sans); }
-.hero__role em { font-style: normal; color: var(--fg-2); }
-.hero__meta { text-align: right; }
 .hero > * { min-width: 0; }
-/* Wireframe floor behind the name; a gravity well bends it toward the cursor */
-.hero__grid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.hero > :not(.hero__grid) { position: relative; z-index: 1; }
-@media (max-width: 600px) {
-  .hero__ui { flex-direction: column; align-items: start; gap: var(--s-3); }
-  .hero__meta { text-align: left; }
-}
+/* Atmosphere: a slow blue glow rising from below the name, a fine film grain, and a scroll cue */
+.hero::before { content: ""; position: absolute; left: 50%; bottom: -30%; width: 120vw; height: 90%; translate: -50% 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(82, 39, 255, .42), rgba(82, 39, 255, .12) 55%, transparent); filter: blur(40px); animation: hero-breathe 9s ease-in-out infinite alternate; }
+@keyframes hero-breathe { from { opacity: .7; scale: 1; } to { opacity: 1; scale: 1.08; } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hero > :not(.hero__cue) { position: relative; z-index: 1; }
+.hero__cue { position: absolute; z-index: 1; left: 50%; bottom: var(--s-6); width: 1px; height: 56px; translate: -50% 0; background: var(--line-2); overflow: hidden; }
+.hero__cue i { position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: var(--fg); animation: cue 2.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes cue { from { translate: 0 -100%; } to { translate: 0 260%; } }
+@media (prefers-reduced-motion: reduce) { .hero::before, .hero__cue i { animation: none; } }
 
 /* ---------- About ---------- */
 .about { position: relative; display: grid; gap: var(--s-5); padding: var(--sec-y) var(--gut); }
