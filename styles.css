@@ -263,6 +263,9 @@ main { position: relative; z-index: 1; }
 .hero__role em { font-style: normal; color: var(--fg-2); }
 .hero__meta { text-align: right; }
 .hero > * { min-width: 0; }
+/* Wireframe floor behind the name; a gravity well bends it toward the cursor */
+.hero__grid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero > :not(.hero__grid) { position: relative; z-index: 1; }
 @media (max-width: 600px) {
   .hero__ui { flex-direction: column; align-items: start; gap: var(--s-3); }
   .hero__meta { text-align: left; }
